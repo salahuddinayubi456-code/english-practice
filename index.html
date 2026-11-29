@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English & GED Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>English & GED Practice</h1>
+  <div class="row" id="who"></div>
+</div></header>
+
+<main class="wrap">
+  <section id="login" class="card" hidden>
+    <h2>Sign in</h2>
+    <label for="sid">Name</label>
+    <select id="sid"></select>
+    <label for="pin">PIN</label>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off">
+    <div class="row" style="margin-top:14px"><button id="loginBtn">Sign in</button></div>
+    <div id="loginMsg"></div>
+  </section>
+
+  <section id="home" hidden>
+    <div class="card">
+      <h2 id="hello"></h2>
+      <div class="stats">
+        <div class="stat"><b id="stToday">0</b>minutes today</div>
+        <div class="stat"><b id="stStreak">0</b>day streak</div>
+        <div class="stat"><b id="stDone">0</b>lessons completed</div>
+        <div class="stat"><b id="stAvg">–</b>average score</div>
+      </div>
+      <p class="muted" id="goalText" style="margin:12px 0 0"></p>
+      <div class="path" id="path"></div>
+    </div>
+
+    <div id="fbCard"></div>
+    <div id="videoCard" class="card"></div>
+
+    <div class="row" style="margin-top:8px">
+      <button class="tab" data-track="english">English → TOEFL</button>
+      <button class="tab secondary" data-track="ged">GED</button>
+    </div>
+    <div id="lessons" class="card levels"></div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="lessons.js"></script>
+<script src="videos.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  const { CFG, api, session, streak, todayMinutes, esc, dayKey, submitRecord } = EP;
+  const $ = (id) => document.getElementById(id);
+  let track = EP.ls("ep_track", "english");
+  let activity = [];
+
+  const GROUPS = {
+    english: [
+      { key: "B1", title: "Level B1 — Intermediate" },
+      { key: "B2", title: "Level B2 — Upper Intermediate" },
+      { key: "C1", title: "Level C1 — Advanced" },
+      { key: "TOEFL", title: "TOEFL iBT Preparation (opens after Level C1)" }
+    ],
+    ged: [
+      { key: "RLA", title: "Reasoning Through Language Arts (RLA)" },
+      { key: "Math", title: "Mathematical Reasoning" },
+      { key: "Science", title: "Science" },
+      { key: "Social", title: "Social Studies" }
+    ]
+  };
+
+  const PREV = { B2: "B1", C1: "B2", TOEFL: "C1" };
+  const PASS = CFG.LESSON_PASS_SCORE || 0.8;
+  const isPass = (a) => Number(a.total) === 0 || a.score / a.total >= PASS;
+  // a lesson counts as done only when it was passed (80% or more, or it has no scored questions)
+  const doneSet = () => new Set(activity.filter((a) => a.track !== "video" && isPass(a)).map((a) => a.lessonId));
+  function firstPassDay(id) {
+    const t = activity.filter((a) => a.lessonId === id && isPass(a)).map((a) => new Date(a.timestamp).getTime());
+    return t.length ? dayKey(new Date(Math.min(...t)).toISOString()) : null;
+  }
+  function newPassesToday(track) {
+    const today = dayKey(new Date().toISOString());
+    return LESSONS.filter((l) => l.track === track && !l.exam && firstPassDay(l.id) === today).length;
+  }
+  const examOf = (k) => LESSONS.find((l) => l.group === k && l.exam);
+  const lessonsOf = (k) => LESSONS.filter((l) => l.group === k && !l.exam);
+  function examPassed(ex) {
+    return activity.some((a) => a.lessonId === ex.id && Number(a.total) > 0 && a.score / a.total >= (ex.passScore || 0.7));
+  }
+  function levelPassed(k) {
+    const ex = examOf(k);
+    if (ex) return examPassed(ex);
+    const d = doneSet(), ls = lessonsOf(k);
+    return ls.length > 0 && ls.every((l) => d.has(l.id));
+  }
+  const groupOpenFn = (k) => !PREV[k] || levelPassed(PREV[k]);
+
+  function showLogin() {
+    $("login").hidden = false; $("home").hidden = true; $("who").innerHTML = "";
+    $("sid").innerHTML = CFG.STUDENTS.map((s) => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
+  }
+
+  $("loginBtn").onclick = async () => {
+    const id = $("sid").value, pin = $("pin").value.trim();
+    $("loginMsg").innerHTML = "";
+    try {
+      const r = await api("login", { id, pin });
+      if (!r.ok) { $("loginMsg").innerHTML = `<div class="msg bad">${esc(r.error || "Error")}</div>`; return; }
+      session.set({ id, pin, name: r.student.name });
+      showHome();
+    } catch (e) {
+      $("loginMsg").innerHTML = `<div class="msg bad">No internet connection. Please try again.</div>`;
+    }
+  };
+
+  async function showHome() {
+    const s = session.get();
+    if (!s) return showLogin();
+    $("login").hidden = true; $("home").hidden = false;
+    $("who").innerHTML = `<span>${esc(s.name)}</span> <button class="link" id="logout">Sign out</button>`;
+    $("logout").onclick = () => { session.clear(); showLogin(); };
+    $("hello").textContent = `Hello, ${s.name}!`;
+    try {
+      const r = await api("progress", { id: s.id, pin: s.pin });
+      if (r.ok) { activity = r.activity || []; try { localStorage.setItem("ep_cache_" + s.id, JSON.stringify(activity)); } catch (e) {} }
+    } catch (e) {
+      activity = EP.ls("ep_cache_" + s.id, []);
+    }
+    const queued = EP.ls("ep_queue", []).filter((q) => q.id === s.id)
+      .map((q) => Object.assign({ studentId: s.id }, q.record));
+    activity = activity.concat(queued);
+    renderStats(); renderFeedback(); renderVideo(); renderLessons();
+  }
+
+  function renderStats() {
+    const done = doneSet();
+    const scored = activity.filter((a) => Number(a.total) > 0);
+    const avg = scored.length ? Math.round(scored.reduce((x, a) => x + a.score / a.total, 0) / scored.length * 100) : null;
+    const tm = todayMinutes(activity);
+    $("stToday").textContent = tm;
+    $("stStreak").textContent = streak(activity);
+    $("stDone").textContent = done.size;
+    $("stAvg").textContent = avg == null ? "–" : avg + "%";
+    const goal = CFG.DAILY_GOAL_MINUTES;
+    const lv = ["B1", "B2", "C1", "TOEFL"];
+    const nowIdx = lv.findIndex((k) => !levelPassed(k));
+    $("path").innerHTML = lv.map((k, i) => `<span class="${i < nowIdx || nowIdx === -1 ? "done" : i === nowIdx ? "now" : ""}">${i < nowIdx || nowIdx === -1 ? "✓ " : ""}${k === "TOEFL" ? "TOEFL prep" : k}</span>`).join("<span style=\"flex:0;background:none;padding:6px 0\">→</span>")
+      + `<span style="flex:0;background:none;padding:6px 0">→</span><span class="${nowIdx === -1 ? "now" : ""}">🎓 TOEFL test</span>`;
+    $("goalText").textContent = EP.isRestDay(new Date())
+      ? `Today is your day off. Rest well! (You can still practice if you want.)`
+      : tm >= goal
+        ? `Well done! You reached today's goal (${goal} minutes).`
+        : `Daily goal: ${goal} minutes. ${Math.max(goal - tm, 0)} minutes left today.`;
+  }
+
+  // ---- feedback from Sayed ----
+  function renderFeedback() {
+    const s = session.get();
+    const fb = activity.filter((a) => a.feedback).sort((a, b) => new Date(b.feedbackAt || b.timestamp) - new Date(a.feedbackAt || a.timestamp));
+    if (!fb.length) { $("fbCard").innerHTML = ""; return; }
+    let seen = EP.ls("ep_fb_seen_" + s.id, "");
+    const newest = fb[0].feedbackAt || fb[0].timestamp;
+    $("fbCard").innerHTML = `<div class="card fb"><h2>💬 Feedback from your teacher</h2>
+      ${fb.slice(0, 5).map((a) => {
+        const isNew = !seen || new Date(a.feedbackAt || a.timestamp) > new Date(seen);
+        return `<div class="fb-item ${isNew ? "new" : ""}"><div class="muted">${isNew ? "<b>NEW</b> · " : ""}${esc(a.lessonTitle)}</div><div>${esc(a.feedback)}</div></div>`;
+      }).join("")}</div>`;
+    try { localStorage.setItem("ep_fb_seen_" + s.id, JSON.stringify(newest)); } catch (e) {}
+  }
+
+  // ---- one video a day, based on progress ----
+  function currentLevel() {
+    const done = new Set(activity.map((a) => a.lessonId));
+    for (const lv of ["B1", "B2", "C1"]) if (!levelPassed(lv)) return lv;
+    return "C1";
+  }
+  function renderVideo() {
+    const today = dayKey(new Date().toISOString());
+    const dayNum = Math.floor(new Date(today + "T00:00:00").getTime() / 86400000);
+    const watchedToday = activity.find((a) => a.track === "video" && dayKey(a.timestamp) === today);
+    const watched = new Set(activity.filter((a) => a.track === "video").map((a) => a.lessonId));
+    const gedSubs = ["RLA", "Math", "Science", "Social"];
+    const poolKey = dayNum % 2 === 0 ? currentLevel() : gedSubs[Math.floor(dayNum / 2) % gedSubs.length];
+    const pool = (window.VIDEOS && VIDEOS[poolKey]) || [];
+    if (!pool.length) { $("videoCard").hidden = true; return; }
+    let v;
+    if (watchedToday) {
+      const all = Object.values(VIDEOS).flat();
+      v = all.find((x) => "vid-" + x.id === watchedToday.lessonId) || pool[0];
+    } else {
+      for (let i = 0; i < pool.length; i++) { const c = pool[(dayNum + i) % pool.length]; if (!watched.has("vid-" + c.id)) { v = c; break; } }
+      v = v || pool[dayNum % pool.length];
+    }
+    const label = { B1: "English B1", B2: "English B2", C1: "English C1", RLA: "GED Language Arts", Math: "GED Math", Science: "GED Science", Social: "GED Social Studies" }[poolKey];
+    $("videoCard").innerHTML = `<div class="row" style="justify-content:space-between"><h2>🎬 Today's video</h2><span class="badge">${esc(label)}</span></div>
+      <p style="margin:0 0 8px"><b>${esc(v.title)}</b> <span class="muted">· ${esc(v.source)}</span></p>
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?rel=0" title="${esc(v.title)}" allowfullscreen
+        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
+      <p class="muted" style="margin:6px 0 0">If the video does not load, <a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener">open it on YouTube</a>. Long videos: watch at least 15 minutes.</p>
+      ${watchedToday
+        ? `<div class="msg ok">✓ You finished today's video. Well done!</div>`
+        : `<label for="vnotes">My notes on the video</label>
+           <p class="muted" style="margin:0 0 6px">Write at least 3 new words with their meaning, and 2 sentences about what you learned (at least 20 words).</p>
+           <textarea id="vnotes" rows="5" placeholder="New words... What I learned..."></textarea>
+           <div class="row" style="margin-top:10px"><button id="vdone">I watched it — submit my notes</button></div><div id="vmsg"></div>`}`;
+    if (watchedToday) return;
+    const started = Date.now();
+    const key = "ep_vnotes_" + session.get().id + "_" + v.id;
+    const ta = $("vnotes");
+    try { ta.value = localStorage.getItem(key) || ""; } catch (e) {}
+    ta.oninput = () => { try { localStorage.setItem(key, ta.value); } catch (e) {} };
+    $("vdone").onclick = async () => {
+      const wc = (ta.value.trim().match(/\S+/g) || []).length;
+      if (wc < 20) { $("vmsg").innerHTML = `<div class="msg warn">Please write at least 20 words of notes. You have ${wc}.</div>`; return; }
+      $("vdone").disabled = true;
+      const record = { timestamp: new Date().toISOString(), lessonId: "vid-" + v.id, lessonTitle: "Video: " + v.title,
+        track: "video", group: "Video · " + poolKey, score: 0, total: 0,
+        minutes: Math.min(60, Math.max(1, Math.round((Date.now() - started) / 60000))), words: wc, writing: "", notes: ta.value };
+      const sent = await submitRecord(session.get(), record);
+      try { localStorage.removeItem(key); } catch (e) {}
+      activity.push(Object.assign({ studentId: session.get().id }, record));
+      renderStats(); renderVideo();
+      if (!sent) $("videoCard").insertAdjacentHTML("beforeend", `<div class="msg warn">Saved on this computer. It will be sent when the internet is back.</div>`);
+    };
+  }
+
+  function renderLessons() {
+    document.querySelectorAll(".tab").forEach((b) => {
+      b.classList.toggle("secondary", b.dataset.track !== track);
+      b.onclick = () => { track = b.dataset.track; try { localStorage.setItem("ep_track", JSON.stringify(track)); } catch (e) {} renderLessons(); };
+    });
+    const done = doneSet();
+    const limit = Number(CFG.NEW_LESSONS_PER_DAY) || 0; // 0 = no daily limit
+    const dailyLeft = limit ? limit - newPassesToday(track) : Infinity;
+    let html = `<p class="muted" style="margin:0 0 6px">Score ${Math.round(PASS * 100)}% or more to open the next lesson. Study at your own speed — you can do as many lessons a day as you can pass.${limit && dailyLeft <= 0 ? " ✓ You reached today's limit. More lessons open tomorrow." : ""}</p>`;
+    for (const g of GROUPS[track]) {
+      const list = lessonsOf(g.key).filter((l) => l.track === track);
+      const ex = examOf(g.key);
+      if (!list.length && !ex) continue;
+      const groupOpen = groupOpenFn(g.key);
+      const target = track === "english" && g.key !== "TOEFL" ? CFG.LESSONS_PER_LEVEL : 0;
+      const doneCount = list.filter((l) => done.has(l.id)).length;
+      html += `<h3>${esc(g.title)} <span class="muted" style="font-weight:400;font-size:.9rem">· ${doneCount} / ${target ? target : list.length} lessons${levelPassed(g.key) && ex ? " · ✓ exam passed" : ""}</span></h3>
+        ${groupOpen ? "" : `<p class="muted" style="margin:0 0 8px">🔒 Pass the Level ${esc(PREV[g.key])} final exam to open this level.</p>`}<div class="lesson-list">`;
+      list.forEach((l, i) => {
+        const isDone = done.has(l.id);
+        const tried = activity.some((a) => a.lessonId === l.id);
+        const prevOk = i === 0 || done.has(list[i - 1].id);
+        const waitTomorrow = prevOk && !isDone && !tried && dailyLeft <= 0;
+        const open = groupOpen && prevOk && !waitTomorrow;
+        const best = activity.filter((a) => a.lessonId === l.id && Number(a.total) > 0)
+          .reduce((m, a) => Math.max(m, Math.round(a.score / a.total * 100)), -1);
+        html += `<div class="lesson-item ${open ? "" : "locked"}">
+          <div class="t">${i + 1}. ${esc(l.title)}</div>
+          <div class="row">
+            ${isDone ? `<span class="badge ok">✓ Passed${best >= 0 ? " · " + best + "%" : ""}</span>`
+              : tried ? `<span class="badge" style="background:var(--badbg);color:var(--bad)">Best ${best}% · need ${Math.round(PASS * 100)}%</span>` : ""}
+            ${activity.some((a) => a.lessonId === l.id && a.feedback) ? `<span class="badge">💬 feedback</span>` : ""}
+            ${open ? `<a class="btn ${isDone ? "secondary" : ""}" href="lesson.html?id=${encodeURIComponent(l.id)}">${isDone ? "Review" : tried ? "Try again" : "Start"}</a>`
+                   : `<span class="badge">🔒 ${!groupOpen ? "Locked" : waitTomorrow ? "Opens tomorrow" : `Pass the previous lesson (${Math.round(PASS * 100)}%)`}</span>`}
+          </div></div>`;
+      });
+      if (ex) {
+        const allDone = list.every((l) => done.has(l.id));
+        const moreComing = target && list.length < target;
+        const open = groupOpen && allDone && !moreComing;
+        const passedEx = examPassed(ex);
+        const tries = activity.filter((a) => a.lessonId === ex.id && Number(a.total) > 0);
+        const best = tries.reduce((m, a) => Math.max(m, Math.round(a.score / a.total * 100)), -1);
+        html += `<div class="lesson-item exam ${open || passedEx ? "" : "locked"}">
+          <div><div class="t">🏁 ${esc(ex.title)}</div><div class="muted">Pass with ${Math.round((ex.passScore || 0.7) * 100)}% or more to open the next level.${tries.length ? ` Best score: ${best}%.` : ""}</div></div>
+          <div class="row">
+            ${passedEx ? `<span class="badge ok">✓ Passed</span>` : tries.length ? `<span class="badge" style="background:var(--badbg);color:var(--bad)">Not passed yet — try again</span>` : ""}
+            ${open || passedEx ? `<a class="btn ${passedEx ? "secondary" : ""}" href="lesson.html?id=${encodeURIComponent(ex.id)}">${passedEx ? "Review" : tries.length ? "Retake exam" : "Start exam"}</a>`
+              : `<span class="badge">🔒 ${moreComing && allDone ? "More lessons coming soon" : `After all ${target || list.length} lessons`}</span>`}
+          </div></div>`;
+      }
+      html += `</div>`;
+    }
+    $("lessons").innerHTML = html || `<p class="muted">No lessons yet.</p>`;
+  }
+
+  session.get() ? showHome() : showLogin();
+})();
+</script>
+</body>
+</html>

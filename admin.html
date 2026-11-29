@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><h1>Progress Dashboard</h1><a href="index.html">Lessons page</a></div></header>
+<main class="wrap">
+  <section id="gate" class="card">
+    <h2>Admin sign in</h2>
+    <label for="ap">Admin PIN</label>
+    <input id="ap" type="password" inputmode="numeric">
+    <div class="row" style="margin-top:12px"><button id="go">Open dashboard</button></div>
+    <div id="gmsg"></div>
+  </section>
+  <section id="dash" hidden>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2>Summary</h2><button class="secondary" id="refresh">Refresh</button></div>
+      <div style="overflow-x:auto"><table class="grid" id="summary"></table></div>
+    </div>
+    <div class="card">
+      <h2>Last 7 days (minutes per day)</h2>
+      <div style="overflow-x:auto"><table class="grid" id="week"></table></div>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h2>Activity and writing</h2>
+        <select id="filter" style="width:auto"></select>
+      </div>
+      <div id="log"></div>
+    </div>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="lessons.js"></script>
+<script src="videos.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  const { api, dayKey, streak, esc } = EP;
+  const $ = (id) => document.getElementById(id);
+  let pin = "", data = null;
+
+  async function load() {
+    $("gmsg").innerHTML = "";
+    try {
+      const r = await api("admin", { adminPin: pin });
+      if (!r.ok) { $("gmsg").innerHTML = `<div class="msg bad">${esc(r.error)}</div>`; return; }
+      data = r; try { sessionStorage.setItem("ep_admin", pin); } catch (e) {}
+      $("gate").hidden = true; $("dash").hidden = false; render();
+    } catch (e) { $("gmsg").innerHTML = `<div class="msg bad">Could not connect. Check the internet.</div>`; }
+  }
+  $("go").onclick = () => { pin = $("ap").value.trim(); load(); };
+  $("refresh").onclick = load;
+  try { const p = sessionStorage.getItem("ep_admin"); if (p) { pin = p; load(); } } catch (e) {}
+
+  function render() {
+    const acts = data.activity.slice().sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+    const today = dayKey(new Date().toISOString());
+    const totE = LESSONS.filter((l) => l.track === "english" && l.group !== "TOEFL").length, totT = LESSONS.filter((l) => l.group === "TOEFL").length, totG = LESSONS.filter((l) => l.track === "ged").length;
+    let rows = `<tr><th>Name</th><th>Level now</th><th>Today</th><th>Minutes today</th><th>Video today</th><th>Streak</th><th>English</th><th>TOEFL</th><th>GED</th><th>Avg score</th><th>Last activity</th></tr>`;
+    for (const s of data.students) {
+      const a = acts.filter((x) => x.studentId === s.id);
+      const td = a.filter((x) => dayKey(x.timestamp) === today);
+      const mins = td.reduce((m, x) => m + (Number(x.minutes) || 0), 0);
+      const doneE = new Set(a.filter((x) => x.track === "english" && x.group !== "TOEFL").map((x) => x.lessonId)).size;
+      const doneT = new Set(a.filter((x) => x.group === "TOEFL").map((x) => x.lessonId)).size;
+      const doneG = new Set(a.filter((x) => x.track === "ged").map((x) => x.lessonId)).size;
+      const sc = a.filter((x) => Number(x.total) > 0);
+      const avg = sc.length ? Math.round(sc.reduce((m, x) => m + x.score / x.total, 0) / sc.length * 100) : null;
+      const passedLv = (k) => { const ex = LESSONS.find((l) => l.group === k && l.exam);
+        if (ex) return a.some((x) => x.lessonId === ex.id && Number(x.total) > 0 && x.score / x.total >= (ex.passScore || 0.7));
+        const ls = LESSONS.filter((l) => l.group === k); const d = new Set(a.map((x) => x.lessonId)); return ls.length && ls.every((l) => d.has(l.id)); };
+      const lvNow = ["B1", "B2", "C1", "TOEFL"].find((k) => !passedLv(k)) || "TOEFL ✓";
+      const exams = LESSONS.filter((l) => l.exam).map((ex) => { const t = a.filter((x) => x.lessonId === ex.id && Number(x.total) > 0);
+        return t.length ? `${ex.group} exam: ${Math.max(...t.map((x) => Math.round(x.score / x.total * 100)))}%` : ""; }).filter(Boolean).join("<br>");
+      rows += `<tr><td><b>${esc(s.name)}</b></td><td><b>${esc(lvNow)}</b>${exams ? `<div class="muted" style="font-size:.85rem">${exams}</div>` : ""}</td>
+        <td>${td.length ? `<span class="yes">✓ ${td.length} done</span>` : (EP.isRestDay(new Date()) ? `<span class="muted">Day off</span>` : `<span class="no">✗ Not yet</span>`)}</td>
+        <td>${mins}</td><td>${td.some((x) => x.track === "video") ? `<span class="yes">✓</span>` : `<span class="muted">–</span>`}</td><td>${streak(a)} day${streak(a) === 1 ? "" : "s"}</td>
+        <td>${doneE} / ${totE}</td><td>${doneT} / ${totT}</td><td>${doneG} / ${totG}</td>
+        <td>${avg == null ? "–" : avg + "%"}</td>
+        <td>${a[0] ? esc(new Date(a[0].timestamp).toLocaleString("en-US")) : "–"}</td></tr>`;
+    }
+    $("summary").innerHTML = rows;
+
+    const days = [];
+    for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(d); }
+    let w = `<tr><th>Name</th>${days.map((d) => `<th>${esc(d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }))}</th>`).join("")}</tr>`;
+    for (const s of data.students) {
+      w += `<tr><td><b>${esc(s.name)}</b></td>${days.map((d) => {
+        const m = acts.filter((x) => x.studentId === s.id && dayKey(x.timestamp) === dayKey(d.toISOString()))
+          .reduce((t, x) => t + (Number(x.minutes) || 0), 0);
+        return `<td class="${m ? "yes" : "muted"}">${m ? m : (EP.isRestDay(d) ? "off" : "·")}</td>`;
+      }).join("")}</tr>`;
+    }
+    $("week").innerHTML = w;
+
+    const f = $("filter");
+    if (!f.options.length) {
+      f.innerHTML = `<option value="">Everyone</option>` + data.students.map((s) => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
+      f.onchange = renderLog;
+    }
+    renderLog();
+
+    function renderLog() {
+      const v = f.value;
+      const list = acts.filter((x) => !v || x.studentId === v).slice(0, 60);
+      const audioSrc = (x) => x.audio ? x.audio : (x.audioUrl ? x.audioUrl.replace(/\/file\/d\/([^/]+).*/, "/uc?export=download&id=$1") : "");
+      $("log").innerHTML = list.length ? list.map((x, i) => `<details>
+        <summary><b>${esc(x.name)}</b> — ${esc(x.lessonTitle)}
+          <span class="badge">${esc(x.group)}</span>
+          ${Number(x.total) > 0 ? ` · score ${x.score}/${x.total}` : ""}
+          · ${x.minutes} min
+          ${Number(x.words) > 0 ? ` · ${x.words} words` : ""}
+          ${(x.audio || x.audioUrl) ? " · 🎤" : ""}${x.notes ? " · 📝" : ""}${x.feedback ? " · 💬" : ""}
+          <span class="muted"> · ${esc(new Date(x.timestamp).toLocaleString("en-US"))}</span></summary>
+        ${x.notes ? `<h3 style="margin-top:10px">📝 Notes</h3><pre>${esc(x.notes)}</pre>` : ""}
+        ${x.sentences ? `<h3 style="margin-top:10px">🔤 Sentences with new words</h3><pre>${esc(x.sentences)}</pre>` : ""}
+        ${x.writing ? `<h3 style="margin-top:10px">✍️ Writing</h3><pre>${esc(x.writing)}</pre>` : ""}
+        ${(x.audio || x.audioUrl) ? `<h3 style="margin-top:10px">🎤 Speaking (${Number(x.speakingSeconds) || 0}s)</h3>
+            <audio controls preload="none" src="${esc(audioSrc(x))}"></audio>
+            ${x.audioUrl ? `<div><a href="${esc(x.audioUrl)}" target="_blank" rel="noopener">Open recording in Google Drive</a></div>` : ""}`
+          : (x.audioNote ? `<p class="muted">🎤 ${esc(x.audioNote)}</p>` : "")}
+        <h3 style="margin-top:10px">💬 Your feedback</h3>
+        <div class="fb-form"><textarea rows="3" id="fb${i}" placeholder="Write feedback for ${esc(x.name)}...">${esc(x.feedback || "")}</textarea>
+          <button data-i="${i}" class="savefb">Save</button></div><div id="fbm${i}"></div>
+      </details>`).join("") : `<p class="muted">No activity yet.</p>`;
+      $("log").querySelectorAll(".savefb").forEach((b) => b.onclick = async () => {
+        const i = Number(b.dataset.i), x = list[i], text = $("fb" + i).value.trim();
+        b.disabled = true;
+        try {
+          const r = await api("feedback", { adminPin: pin, studentId: x.studentId, lessonId: x.lessonId, timestamp: x.timestamp, text });
+          $("fbm" + i).innerHTML = r.ok ? `<div class="msg ok">Saved. ${esc(x.name)} will see it on her page.</div>` : `<div class="msg bad">${esc(r.error)}</div>`;
+          if (r.ok) x.feedback = text;
+        } catch (e) { $("fbm" + i).innerHTML = `<div class="msg bad">Could not save. Check the internet.</div>`; }
+        b.disabled = false;
+      });
+    }
+  }
+})();
+</script>
+</body>
+</html>

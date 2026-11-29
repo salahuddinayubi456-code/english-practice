@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1 id="lt">Lesson</h1>
+  <a href="index.html">← Back to lessons</a>
+</div></header>
+<main class="wrap" id="main"></main>
+
+<script src="config.js"></script>
+<script src="lessons.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  const { session, submitRecord, esc, speak, makeRecorder } = EP;
+  const s = session.get();
+  if (!s) { location.href = "index.html"; return; }
+  const id = new URLSearchParams(location.search).get("id");
+  const L = LESSONS.find((l) => l.id === id);
+  const main = document.getElementById("main");
+  if (!L) { main.innerHTML = `<div class="card">Lesson not found.</div>`; return; }
+  document.getElementById("lt").textContent = L.title;
+  document.title = L.title;
+  const started = Date.now();
+  let score = null, step = 0;
+  const n = () => ++step;
+
+  let html = `<div class="card"><div class="row" style="justify-content:space-between">
+      <h2>${esc(L.title)}</h2><span class="badge">${esc(L.group)}</span></div>
+      ${L.intro ? `<p class="muted" style="margin:0">${esc(L.intro)}</p>` : ""}</div>`;
+
+  if (L.vocab && L.vocab.length) {
+    html += `<div class="card"><h3>${n()}. New words</h3><p class="muted">Read these words first and say them out loud.</p>
+      <table class="vocab"><tr><th>Word</th><th>Dari meaning</th><th>Example</th></tr>
+      ${L.vocab.map((v) => `<tr><td><button type="button" class="link say" data-say="${esc(v.w)}. ${esc(v.ex)}" title="Listen">🔊</button> <b>${esc(v.w)}</b></td><td dir="rtl" style="text-align:right">${esc(v.fa)}</td><td>${esc(v.ex)}</td></tr>`).join("")}
+      </table></div>`;
+  }
+
+  // TOEFL "Complete the Words": {{prefix|rest}}
+  const gapAnswers = [];
+  if (L.gaps) {
+    const g = esc(L.gaps.text.trim()).replace(/\{\{(\w*)\|(\w+)\}\}/g, (m, pre, rest) => {
+      const i = gapAnswers.push(rest) - 1;
+      return `<span class="gap">${pre}<input id="g${i}" class="gapin" size="${rest.length + 1}" maxlength="${rest.length + 3}" autocomplete="off" spellcheck="false"></span>`;
+    });
+    html += `<div class="card"><h3>${n()}. ${esc(L.gaps.title || "Complete the Words")}</h3>
+      <p class="muted">Type the missing letters to complete each word.</p><div class="reading en gaptext">${g.split(/\n\s*\n/).map((p) => `<p>${p}</p>`).join("")}</div></div>`;
+  }
+
+  if (L.reading) {
+    html += `<div class="card"><h3>${n()}. ${esc(L.readingTitle || "Reading")}</h3><p class="muted">Read the text carefully. If you have time, read it once out loud.</p>
+      <div class="reading en">${L.reading.trim().split(/\n\s*\n/).map((p) => `<p><button type="button" class="link say" data-say="${esc(p.trim())}" title="Listen">🔊</button> ${esc(p.trim()).replace(/\n/g, "<br>")}</p>`).join("")}</div></div>`;
+  }
+
+  if (L.grammar) {
+    html += `<div class="card"><h3>${n()}. Grammar: ${esc(L.grammar.title)}</h3>
+      ${L.grammar.explain.trim().split(/\n\s*\n/).map((p) => `<p>${esc(p.trim()).replace(/\n/g, "<br>")}</p>`).join("")}
+      ${L.grammar.examples ? `<ul class="en">${L.grammar.examples.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      ${L.grammar.fa ? `<p class="muted" dir="rtl" style="text-align:right">${esc(L.grammar.fa)}</p>` : ""}</div>`;
+  }
+
+  // Listening: scripts are read aloud by the computer; text shown only after checking answers
+  if (L.listening && L.listening.length) {
+    html += `<div class="card"><h3>${n()}. Listening</h3><p class="muted">Press play and listen carefully. You can listen two times. Take notes while you listen. Then answer the questions below.</p>
+      ${L.listening.map((x, i) => `<div class="q"><div class="row" style="justify-content:space-between"><b>${esc(x.label)}</b>
+        <span><button type="button" class="play" data-i="${i}">▶ Play</button> <button type="button" class="secondary stopplay">■ Stop</button></span></div>
+        <div class="transcript muted en" hidden><p><i>Transcript:</i> ${esc(x.script)}</p></div></div>`).join("")}</div>`;
+  }
+
+  if ((L.reading || L.listening) && !L.exam) {
+    html += `<div class="card"><h3>${n()}. My notes</h3>
+      <p class="muted">Take notes while you study: new words, main ideas, questions you have. (At least 10 words.)</p>
+      <textarea id="notes" rows="5" placeholder="My notes..."></textarea></div>`;
+  }
+
+  if (L.questions && L.questions.length) {
+    html += `<div class="card"><h3>${n()}. Questions</h3><div id="qs">
+      ${L.questions.map((q, i) => `${q.section ? `<h3 style="margin-top:14px">${esc(q.section)}</h3>` : ""}<div class="q" id="q${i}"><div><b>${i + 1}. ${esc(q.q)}</b></div>
+        ${q.options.map((o, j) => `<label><input type="radio" name="q${i}" value="${j}"> <span>${esc(o)}</span></label>`).join("")}
+        <div class="explain muted" hidden>${esc(q.explain || "")}</div></div>`).join("")}
+      </div></div>`;
+  }
+
+  // TOEFL "Build a Sentence": click words in the right order
+  if (L.build && L.build.length) {
+    html += `<div class="card"><h3>${n()}. Build a Sentence</h3><p class="muted">Click the words in the correct order to make a sentence. Click a word in your answer to remove it.</p>
+      ${L.build.map((b, i) => `<div class="q" id="b${i}"><div class="muted">${esc(b.context || "")}</div>
+        <div class="buildline" id="bl${i}"></div><div class="tiles" id="bt${i}">${b.words.map((w, j) => `<button type="button" class="tile secondary" data-b="${i}" data-j="${j}">${esc(w)}</button>`).join("")}</div>
+        <div class="explain muted" hidden>Correct: ${esc(b.answer)}</div></div>`).join("")}</div>`;
+  }
+
+  const hasCheck = (L.questions && L.questions.length) || gapAnswers.length || (L.build && L.build.length);
+  if (hasCheck) html += `<div class="card"><div class="row"><button id="check">Check answers</button></div><div id="qres"></div></div>`;
+
+  const useWords = (L.vocab && L.vocab.length && !L.exam) ? L.vocab : null;
+  if (useWords) {
+    html += `<div class="card"><h3>${n()}. Use today's words</h3>
+      <p class="muted">Write your own sentence with each new word (at least 5 words in each sentence). Try to write about your own life.</p>
+      ${useWords.map((v, i) => `<label for="us${i}" style="font-weight:400"><b>${esc(v.w)}</b> <span class="muted" dir="rtl">(${esc(v.fa)})</span></label>
+        <input id="us${i}" class="usew" autocomplete="off" placeholder="My sentence with “${esc(v.w)}”..."><div class="muted us-msg" id="usm${i}"></div>`).join("")}
+    </div>`;
+  }
+
+  if (L.speaking || L.repeat || L.interview) {
+    html += `<div class="card"><h3>${n()}. Speaking</h3>`;
+    if (L.repeat) html += `<p><b>Listen and Repeat.</b> Play each sentence, then repeat it exactly. Record all your repetitions in one recording.</p>
+      ${L.repeat.map((r, i) => `<div class="row" style="margin:4px 0"><button type="button" class="secondary say" data-say="${esc(r)}">▶ Sentence ${i + 1}</button></div>`).join("")}`;
+    if (L.interview) html += `<p style="margin-top:12px"><b>Take an Interview.</b> Play each question and answer it (about 45 seconds each). Record all your answers in one recording.</p>
+      ${L.interview.map((r, i) => `<div class="row" style="margin:4px 0"><button type="button" class="secondary say" data-say="${esc(r)}">▶ Question ${i + 1}</button></div>`).join("")}`;
+    if (L.speaking) html += `<p class="muted">First read one paragraph of the text out loud. Then answer this question by speaking (up to 2 minutes):</p><p><b>${esc(L.speaking)}</b></p>`;
+    html += `<div id="recBox"></div>
+      <label style="font-weight:400"><input type="checkbox" id="noMic" style="width:auto"> I have no microphone today</label></div>`;
+  }
+
+  if (L.writing) {
+    html += `<div class="card"><h3>${n()}. ${esc(L.writing.title || "Writing")}</h3>
+      ${L.writing.context ? `<div class="reading en" style="background:#f9fafb;border-radius:10px;padding:10px 14px">${L.writing.context.trim().split(/\n\s*\n/).map((p) => `<p>${esc(p.trim())}</p>`).join("")}</div>` : ""}
+      <p><b>${esc(L.writing.prompt)}</b></p>
+      <p class="muted">Minimum ${L.writing.minWords} words.${L.writing.timeMin ? ` Try to finish in ${L.writing.timeMin} minutes, like the real test.` : ""}</p>
+      <textarea id="wr" rows="9" placeholder="Write here..."></textarea>
+      <p class="muted" id="wc">0 words</p></div>`;
+  }
+  html += `<div class="card"><div class="row"><button id="finish">Finish and submit</button></div><div id="fmsg"></div></div>`;
+  main.innerHTML = html;
+
+  main.querySelectorAll(".say").forEach((b) => b.onclick = () => speak(b.dataset.say));
+  // "use today's words": each sentence must contain the word and have 5+ words
+  const wordKeys = (w) => w.toLowerCase().split("/").map((alt) => {
+    const toks = alt.replace(/[^a-z' ]/g, " ").split(/\s+/).filter((t) => t.length >= 3);
+    const t = toks[0] || alt.trim();
+    return t.length > 4 ? t.slice(0, t.length - 2) : t;
+  });
+  const usKey = "ep_us_" + s.id + "_" + L.id;
+  const usSaved = EP.ls(usKey, {});
+  function sentenceOk(i) {
+    const v = (document.getElementById("us" + i).value || "").trim();
+    const hasWord = wordKeys(useWords[i].w).some((k) => v.toLowerCase().includes(k));
+    return { v, ok: hasWord && countWords(v) >= 5, hasWord };
+  }
+  if (useWords) useWords.forEach((w, i) => {
+    const inp = document.getElementById("us" + i);
+    inp.value = usSaved[i] || "";
+    inp.addEventListener("input", () => { usSaved[i] = inp.value; try { localStorage.setItem(usKey, JSON.stringify(usSaved)); } catch (e) {} });
+  });
+  main.querySelectorAll(".play").forEach((b) => b.onclick = () => speak(L.listening[Number(b.dataset.i)].script));
+  main.querySelectorAll(".stopplay").forEach((b) => b.onclick = () => { try { speechSynthesis.cancel(); } catch (e) {} });
+
+  // build-a-sentence tiles
+  const built = (L.build || []).map(() => []);
+  main.querySelectorAll(".tile").forEach((t) => t.onclick = () => {
+    const i = Number(t.dataset.b);
+    if (t.parentElement.id === "bt" + i) { built[i].push(t); document.getElementById("bl" + i).appendChild(t); }
+    else { built[i] = built[i].filter((x) => x !== t); document.getElementById("bt" + i).appendChild(t); }
+  });
+  const norm = (x) => String(x).toLowerCase().replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
+
+  const recorder = (L.speaking || L.repeat || L.interview) ? makeRecorder(document.getElementById("recBox"), (L.repeat || L.interview) ? 300 : 120) : null;
+  const notesEl = document.getElementById("notes");
+  const notesKey = "ep_notes_" + s.id + "_" + L.id;
+  if (notesEl) {
+    try { notesEl.value = localStorage.getItem(notesKey) || ""; } catch (e) {}
+    notesEl.addEventListener("input", () => { try { localStorage.setItem(notesKey, notesEl.value); } catch (e) {} });
+  }
+  const countWords = (t) => ((t || "").trim().match(/\S+/g) || []).length;
+
+  const words = () => countWords((document.getElementById("wr") || {}).value || "");
+  const wr = document.getElementById("wr");
+  if (wr) {
+    const key = "ep_draft_" + s.id + "_" + L.id;
+    try { wr.value = localStorage.getItem(key) || ""; } catch (e) {}
+    const upd = () => { const w = words(); document.getElementById("wc").textContent = w + (w === 1 ? " word" : " words"); try { localStorage.setItem(key, wr.value); } catch (e) {} };
+    wr.addEventListener("input", upd); upd();
+  }
+
+  const totalItems = (L.questions ? L.questions.length : 0) + gapAnswers.length + (L.build ? L.build.length : 0);
+  const check = document.getElementById("check");
+  if (check) check.onclick = () => {
+    let right = 0, answered = 0;
+    (L.questions || []).forEach((q, i) => {
+      const el = document.getElementById("q" + i);
+      const sel = el.querySelector("input:checked");
+      el.classList.remove("right", "wrong");
+      if (sel) { answered++; const ok = Number(sel.value) === q.answer; if (ok) right++; el.classList.add(ok ? "right" : "wrong"); }
+    });
+    gapAnswers.forEach((a, i) => { if (document.getElementById("g" + i).value.trim()) answered++; });
+    (L.build || []).forEach((b, i) => { if (built[i].length) answered++; });
+    if (answered < totalItems) {
+      document.getElementById("qres").innerHTML = `<div class="msg warn">Please answer all the questions (${answered} of ${totalItems} done).</div>`; return;
+    }
+    (L.questions || []).forEach((q, i) => {
+      const el = document.getElementById("q" + i);
+      if (q.explain) el.querySelector(".explain").hidden = false;
+      const lbl = el.querySelectorAll("label")[q.answer];
+      if (lbl) lbl.style.fontWeight = "700";
+    });
+    gapAnswers.forEach((a, i) => {
+      const inp = document.getElementById("g" + i), ok = inp.value.trim().toLowerCase() === a.toLowerCase();
+      if (ok) right++;
+      inp.classList.add(ok ? "right" : "wrong");
+      if (!ok) inp.title = "Correct: " + a, inp.insertAdjacentHTML("afterend", `<sup class="fix">${esc(a)}</sup>`);
+      inp.disabled = true;
+    });
+    (L.build || []).forEach((b, i) => {
+      const ok = norm(built[i].map((t) => t.textContent).join(" ")) === norm(b.answer);
+      if (ok) right++;
+      const el = document.getElementById("b" + i); el.classList.add(ok ? "right" : "wrong");
+      el.querySelector(".explain").hidden = false;
+    });
+    main.querySelectorAll(".transcript").forEach((t) => t.hidden = false);
+    score = right; check.disabled = true;
+    document.getElementById("qres").innerHTML = `<div class="msg ${right / totalItems >= 0.6 ? "ok" : "bad"}">
+      Score: ${right} out of ${totalItems} (${Math.round(right / totalItems * 100)}%). ${right === totalItems ? "Excellent!" : "Look at the correct answers and learn from them."}</div>`
+      + (!L.exam ? (right / totalItems >= (EP.CFG.LESSON_PASS_SCORE || 0.8)
+          ? `<div class="msg ok">✓ ${Math.round((EP.CFG.LESSON_PASS_SCORE || 0.8) * 100)}% reached. Finish the lesson to open the next one.</div>`
+          : `<div class="msg warn">You need ${Math.round((EP.CFG.LESSON_PASS_SCORE || 0.8) * 100)}% to open the next lesson. Finish and submit this lesson, then press "Try again" to practice it once more.</div>`) : "");
+  };
+
+  document.getElementById("finish").onclick = async () => {
+    const fmsg = document.getElementById("fmsg");
+    if (hasCheck && score === null) { fmsg.innerHTML = `<div class="msg warn">Please click "Check answers" first.</div>`; return; }
+    if (notesEl && countWords(notesEl.value) < 10) {
+      fmsg.innerHTML = `<div class="msg warn">Please write your notes first (at least 10 words).</div>`; return;
+    }
+    if (recorder && !recorder.get() && !document.getElementById("noMic").checked) {
+      fmsg.innerHTML = `<div class="msg warn">Please record your speaking answer, or tick "I have no microphone today".</div>`; return;
+    }
+    if (useWords) {
+      let bad = 0;
+      useWords.forEach((w, i) => {
+        const r = sentenceOk(i), m = document.getElementById("usm" + i);
+        const inp = document.getElementById("us" + i);
+        inp.classList.toggle("wrong", !r.ok); inp.classList.toggle("right", r.ok);
+        m.textContent = r.ok ? "" : !r.v ? "Write a sentence with this word." : !r.hasWord ? `Your sentence must use the word “${w.w}”.` : "Write a longer sentence (at least 5 words).";
+        if (!r.ok) bad++;
+      });
+      if (bad) { fmsg.innerHTML = `<div class="msg warn">Please complete your sentences with today's words (${bad} left).</div>`; return; }
+    }
+    if (L.writing && words() < L.writing.minWords) {
+      fmsg.innerHTML = `<div class="msg warn">Your writing needs at least ${L.writing.minWords} words. You have ${words()} now.</div>`; return;
+    }
+    const minutes = Math.min(120, Math.max(1, Math.round((Date.now() - started) / 60000)));
+    const record = {
+      timestamp: new Date().toISOString(),
+      lessonId: L.id, lessonTitle: L.title, track: L.track, group: L.group,
+      score: score == null ? 0 : score, total: totalItems,
+      minutes, words: words(), writing: wr ? wr.value : "",
+      notes: notesEl ? notesEl.value : "",
+      sentences: useWords ? useWords.map((w, i) => `${w.w}: ${document.getElementById("us" + i).value.trim()}`).join("\n") : "",
+      audio: recorder ? recorder.get() : "", speakingSeconds: recorder ? recorder.seconds() : 0
+    };
+    document.getElementById("finish").disabled = true;
+    const sent = await submitRecord(s, record);
+    try { localStorage.removeItem("ep_draft_" + s.id + "_" + L.id); localStorage.removeItem(notesKey); localStorage.removeItem(usKey); } catch (e) {}
+    if (L.exam) {
+      const pct = totalItems ? Math.round(record.score / totalItems * 100) : 0, need = Math.round((L.passScore || 0.7) * 100);
+      fmsg.innerHTML = (pct >= need
+        ? `<div class="msg ok">🎉 Congratulations! You scored ${pct}% and PASSED the ${esc(L.group)} final exam. The next level is now open.</div>`
+        : `<div class="msg bad">You scored ${pct}%. You need ${need}% to pass. Review the lessons and try again — you can do it!</div>`)
+        + (sent ? "" : `<div class="msg warn">Saved on this computer; it will be sent when the internet is back.</div>`)
+        + `<p><a href="index.html">Back to lessons</a></p>`;
+      return;
+    }
+    fmsg.innerHTML = sent
+      ? `<div class="msg ok">Lesson saved and submitted. Well done! <a href="index.html">Back to lessons</a></div>`
+      : `<div class="msg warn">The internet is weak. Your work is saved on this computer and will be sent automatically when the connection returns. <a href="index.html">Back to lessons</a></div>`;
+  };
+})();
+</script>
+</body>
+</html>
