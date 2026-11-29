@@ -2,7 +2,7 @@
 // Paste the Google Apps Script Web App URL into API_URL.
 // While API_URL is empty, the site runs in DEMO mode (data is saved only on this computer).
 window.APP_CONFIG = {
-  API_URL: "",
+  API_URL: "https://script.google.com/macros/s/AKfycbw-s1viJ6Wb-egepfAR5g10i2-7dZQ6ElkpDA9UQMeDji1ZG8ktUuiwuL6gzHHNPfQF/exec",
 
   // Names and ids must match the "Students" tab in the Google Sheet.
   STUDENTS: [
