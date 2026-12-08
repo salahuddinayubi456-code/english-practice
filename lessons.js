@@ -1301,3 +1301,489 @@ These women had something in common: curiosity, hard work and courage. Their sto
   writing: { prompt: "Write about a person who inspires you. Explain who she or he is, what she or he has done, and why you admire her or him. Use at least three relative clauses.", minWords: 100 }
 }
 );
+
+// ===== Batch 3: more lessons for every program =====
+window.LESSONS.push(
+// ---------- B1 15–16 ----------
+{
+  id: "b1-15", track: "english", group: "B1",
+  title: "Learning to Ride a Bicycle", grammar: {
+    title: "Used to (past habits)",
+    explain: `Use USED TO + base verb for habits or situations in the past that are not true now:
+"I used to be afraid of bicycles." (but now I'm not)
+
+Negative: didn't use to: "She didn't use to like vegetables."
+Question: Did you use to ...?: "Did you use to walk to school?"
+
+Don't use "used to" for the present. For present habits use the present simple: "I usually walk."`,
+    examples: ["My grandfather used to work on a farm.", "We didn't use to have internet at home.", "Did you use to play outside with your cousins?"],
+    fa: "used to برای عادت یا حالت گذشته که حالا دیگر نیست."
+  },
+  vocab: [
+    { w: "balance", fa: "تعادل", ex: "Riding a bike needs good balance." },
+    { w: "brave", fa: "شجاع، دلیر", ex: "She was brave and tried again." },
+    { w: "fall", fa: "افتادن", ex: "I fell many times at the beginning." },
+    { w: "encourage", fa: "تشویق کردن", ex: "My brother encouraged me to continue." },
+    { w: "freedom", fa: "آزادی", ex: "A bicycle gives you a feeling of freedom." },
+    { w: "neighborhood", fa: "محله، گذر", ex: "We rode around the neighborhood." }
+  ],
+  reading: `
+When Nadia was a child, she used to watch the boys in her neighborhood riding bicycles. She wanted to try, but she was afraid. "What if I fall?" she used to think.
+
+Years later, when she was sixteen, her older brother bought a small used bicycle. "It's for you," he said. "I'll teach you." The first day was difficult. Nadia couldn't keep her balance, and she fell three times. Her knees hurt, and she almost gave up.
+
+But her brother encouraged her. "Everyone falls at the beginning," he said. "Look straight ahead, not at the ground." The next day she tried again, and the day after that. Slowly, her balance improved. On the fifth day, her brother let go of the bicycle without telling her — and she kept riding! When she realized it, she laughed so loudly that the neighbors came out to see.
+
+Now Nadia rides her bicycle in the garden almost every evening. She used to think that some things were impossible for her, but she doesn't think that anymore. "The bicycle taught me something important," she says. "Being brave doesn't mean you are not afraid. It means you try even when you are afraid."`,
+  questions: [
+    { section: "Reading", q: "Why didn't Nadia try riding a bicycle as a child?", options: ["She didn't have time", "She was afraid of falling", "Her parents said no", "She didn't like bicycles"], answer: 1 },
+    { q: "Who taught her to ride?", options: ["Her father", "A neighbor", "Her older brother", "Her teacher"], answer: 2 },
+    { q: "What advice did her brother give?", options: ["Ride very fast", "Look straight ahead, not at the ground", "Close your eyes", "Only ride at night"], answer: 1 },
+    { q: "What happened on the fifth day?", options: ["She fell again", "She rode alone without knowing it", "The bicycle broke", "She stopped trying"], answer: 1 },
+    { q: "According to Nadia, what does being brave mean?", options: ["Never being afraid", "Trying even when you are afraid", "Riding very fast", "Doing everything alone"], answer: 1 },
+    { section: "Grammar", q: "When I was young, I ___ in a village.", options: ["use to live", "used to live", "used to living", "was use to live"], answer: 1 },
+    { q: "He ___ like coffee, but now he drinks it every day.", options: ["didn't used to", "didn't use to", "not used to", "doesn't use to"], answer: 1 },
+    { q: "___ you use to play outside a lot?", options: ["Do", "Were", "Did", "Have"], answer: 2 }
+  ],
+  speaking: "Talk about three things you used to do as a child that you don't do now, and one new thing you do now.",
+  writing: { prompt: "Write about something you used to be afraid of, and how you changed.", minWords: 90 }
+},
+{
+  id: "b1-16", track: "english", group: "B1",
+  title: "Visiting the Doctor", grammar: {
+    title: "Asking polite questions (Could you...? Can I...? Would you mind...?)",
+    explain: `For polite REQUESTS use: "Could you ...?" "Would you mind + verb-ing?"
+"Could you repeat that, please?" "Would you mind speaking more slowly?"
+
+To ask for PERMISSION use: "Can I ...?" or (more polite) "May I ...?"
+"May I ask a question?"
+
+Answers: "Of course." "Sure." "No problem." For "Would you mind...?", "Not at all" means YES, I will do it.`,
+    examples: ["Could you tell me where the pharmacy is?", "May I sit here?", "Would you mind closing the window? — Not at all."],
+    fa: "برای درخواست مؤدبانه: Could you…? / Would you mind…?؛ برای اجازه: Can I…? / May I…?"
+  },
+  vocab: [
+    { w: "appointment", fa: "وقت ملاقات (نوبت)", ex: "I have an appointment at ten." },
+    { w: "symptom", fa: "علامت بیماری", ex: "Fever is a common symptom." },
+    { w: "prescription", fa: "نسخه‌ی داکتر", ex: "The doctor wrote a prescription." },
+    { w: "pharmacy", fa: "دواخانه", ex: "Take the prescription to the pharmacy." },
+    { w: "cough", fa: "سرفه", ex: "He has had a bad cough for three days." },
+    { w: "rest", fa: "استراحت", ex: "You need to rest for two days." }
+  ],
+  reading: `
+Last week, Laila woke up with a sore throat, a cough and a slight fever. After two days she didn't feel better, so her mother called the clinic and made an appointment.
+
+At the clinic, the receptionist asked, "May I have your name and date of birth, please?" Then she said, "Could you wait over there? The doctor will call you soon."
+
+When Laila went into the doctor's room, the doctor smiled and asked, "What seems to be the problem?" Laila explained her symptoms. The doctor listened to her chest, looked at her throat and took her temperature.
+
+"It's a throat infection," the doctor said. "It's quite common in winter. I'll give you a prescription for some medicine. Take it three times a day after meals for five days. Drink a lot of warm water and get plenty of rest."
+
+Laila had a question. "Excuse me, could you repeat how many times a day?" she asked. "Of course," the doctor answered. "Three times a day, after meals."
+
+On the way home, Laila and her mother stopped at the pharmacy. The pharmacist explained the instructions again and wrote them on the box. Three days later, Laila was already feeling much better.`,
+  questions: [
+    { section: "Reading", q: "What were Laila's symptoms?", options: ["Headache and back pain", "Sore throat, cough and slight fever", "Stomach ache", "A broken arm"], answer: 1 },
+    { q: "What did the receptionist ask for?", options: ["Money", "Name and date of birth", "Her phone", "A prescription"], answer: 1 },
+    { q: "How often should Laila take the medicine?", options: ["Once a day", "Twice a day", "Three times a day after meals", "Only at night"], answer: 2 },
+    { q: "What else did the doctor recommend?", options: ["Go to school", "Drink warm water and rest", "Eat cold food", "Play sports"], answer: 1 },
+    { q: "Why did Laila ask the doctor a question?", options: ["She wanted a different medicine", "She wanted to check how many times a day", "She didn't like the doctor", "She wanted to go home"], answer: 1 },
+    { section: "Grammar", q: "Choose the most polite request:", options: ["Repeat that.", "You repeat that.", "Could you repeat that, please?", "Repeat now."], answer: 2 },
+    { q: "\"Would you mind opening the door?\" — \"Not at all.\" This means:", options: ["No, I won't open it.", "Yes, I'll open it.", "I don't understand.", "Maybe later."], answer: 1 },
+    { q: "___ I use your pen, please?", options: ["May", "Would", "Do", "Am"], answer: 0 }
+  ],
+  speaking: "Role-play: you are at a clinic. Explain your symptoms to the doctor and ask two polite questions.",
+  writing: { prompt: "Write a short dialogue between a patient and a doctor. Use at least three polite questions.", minWords: 90 }
+},
+
+// ---------- B2 4–6 ----------
+{
+  id: "b2-04", track: "english", group: "B2",
+  title: "Fast Fashion and Its Hidden Costs", grammar: {
+    title: "The passive voice",
+    explain: `Use the PASSIVE when the action is more important than who does it, or when we don't know who does it.
+Form: be + past participle.
+
+Present: "Millions of clothes are made every day."
+Past: "This shirt was produced in Bangladesh."
+Present perfect: "New laws have been introduced."
+Modal: "Old clothes can be recycled."
+
+To say who did it, use "by": "The report was written by a group of scientists."`,
+    examples: ["Cotton is grown in many countries.", "The factory was closed last year.", "More clothes should be repaired, not thrown away."],
+    fa: "مجهول: be + اسم مفعول. وقتی خود کار مهم‌تر از کننده‌ی کار است."
+  },
+  vocab: [
+    { w: "garment", fa: "لباس، پوشاک", ex: "Each garment is checked before it is sold." },
+    { w: "landfill", fa: "محل دفن زباله", ex: "Tons of clothes end up in landfills." },
+    { w: "durable", fa: "بادوام، محکم", ex: "Buy durable clothes that last for years." },
+    { w: "wage", fa: "مزد، معاش", ex: "Factory workers often earn low wages." },
+    { w: "consumer", fa: "مصرف‌کننده", ex: "Consumers can choose to buy less." },
+    { w: "second-hand", fa: "دست دوم", ex: "She often buys second-hand clothes." }
+  ],
+  reading: `
+Every year, around 100 billion new garments are produced worldwide, and the number has roughly doubled since the early 2000s. This trend, known as "fast fashion", means that new styles are designed, made and sold in just a few weeks, often at very low prices.
+
+For consumers, fast fashion seems attractive: a new shirt can be bought for the price of a sandwich. However, the true costs are hidden. Many garments are made from cheap synthetic fibers, which are produced from oil and shed tiny plastic particles when they are washed. Growing cotton, on the other hand, requires huge amounts of water — several thousand liters can be used to produce a single pair of jeans.
+
+There are human costs, too. Much of the world's clothing is sewn in factories where workers are paid low wages and work long hours. In 2013, more than 1,100 people were killed when the Rana Plaza factory building collapsed in Bangladesh, an event that shocked the world and led to new safety agreements.
+
+Finally, there is the problem of waste. Because cheap clothes are not durable, they are often thrown away after being worn only a few times. Large amounts end up in landfills or are burned.
+
+What can be done? Experts suggest buying fewer but better-quality items, repairing clothes instead of replacing them, and choosing second-hand clothing. Small changes, when they are made by millions of people, can have a big impact.`,
+  questions: [
+    { section: "Reading", q: "What does \"fast fashion\" mean?", options: ["Clothes for running", "New styles produced and sold very quickly and cheaply", "Expensive designer clothes", "Clothes made by hand"], answer: 1 },
+    { q: "What environmental problem do synthetic fibers cause?", options: ["They need a lot of sunlight", "They shed tiny plastic particles when washed", "They make water cleaner", "They grow too quickly"], answer: 1 },
+    { q: "What happened at Rana Plaza in 2013?", options: ["A new factory opened", "A factory building collapsed and over 1,100 people died", "Workers received higher wages", "A fashion show took place"], answer: 1 },
+    { q: "Why are many cheap clothes thrown away quickly?", options: ["They are not durable", "They are too expensive", "They are too warm", "They are illegal"], answer: 0 },
+    { q: "Which is NOT one of the experts' suggestions?", options: ["Buy fewer, better items", "Repair clothes", "Choose second-hand clothing", "Buy new clothes every week"], answer: 3 },
+    { section: "Grammar", q: "These shoes ___ in Italy.", options: ["made", "were made", "are making", "have make"], answer: 1 },
+    { q: "Plastic bottles can ___ into new products.", options: ["recycle", "be recycled", "recycled", "being recycled"], answer: 1 },
+    { q: "Choose the passive sentence:", options: ["The workers built the house.", "The house was built by the workers.", "The workers are building.", "They build houses."], answer: 1 }
+  ],
+  speaking: "Do you think people buy too many clothes? Give your opinion and suggest two solutions.",
+  writing: { prompt: "Write an article for a school magazine explaining the hidden costs of fast fashion and what students can do. Use at least four passive sentences.", minWords: 150 }
+},
+{
+  id: "b2-05", track: "english", group: "B2",
+  title: "The Power of Volunteering", grammar: {
+    title: "Second conditional (imaginary situations)",
+    explain: `Use the SECOND CONDITIONAL for imaginary or unlikely situations in the present or future:
+If + past simple, ... would + base verb.
+
+"If I had more time, I would volunteer at a library." (but I don't have more time)
+"If you won a lot of money, what would you do?"
+
+With "be", we often use "were" for all persons: "If I were you, I would apply."
+Compare: First conditional = real possibility ("If it rains, I will stay home"). Second = imaginary ("If I were a bird, I would fly").`,
+    examples: ["If I lived near the sea, I would swim every day.", "What would you do if you saw an accident?", "If I were you, I would talk to the teacher."],
+    fa: "شرطی نوع دوم برای حالت خیالی: if + گذشته‌ی ساده، would + فعل."
+  },
+  vocab: [
+    { w: "volunteer", fa: "داوطلب؛ داوطلبانه کار کردن", ex: "She volunteers at a children's center." },
+    { w: "community", fa: "جامعه، اجتماع محلی", ex: "Volunteers help their community." },
+    { w: "donate", fa: "اهدا کردن، کمک کردن", ex: "They donated books to the school." },
+    { w: "benefit", fa: "فایده؛ سود بردن", ex: "Volunteering benefits both sides." },
+    { w: "skills", fa: "مهارت‌ها", ex: "You can learn new skills by volunteering." },
+    { w: "purpose", fa: "هدف، معنا", ex: "Helping others gives life purpose." }
+  ],
+  reading: `
+Volunteering means giving your time and skills to help others without being paid. Around the world, millions of people volunteer: they teach children to read, help in hospitals, clean parks, or support elderly neighbors.
+
+Most people think volunteering only helps the people who receive the help. In fact, research shows that volunteers benefit too. Studies have found that people who volunteer regularly often report lower stress, stronger friendships and a greater sense of purpose. For young people, volunteering is also a way to gain practical skills — such as teamwork, communication and organization — that can later help them find a job or get into university.
+
+Volunteering does not always require leaving home. Many organizations now offer online opportunities: translating documents, tutoring students by video call, or helping to check information for websites. A student who speaks two languages, for example, could help a charity translate important information for refugees.
+
+Of course, volunteering requires time, and many people are busy with work, studies and family. But even a small amount can make a difference. If everyone gave just one hour a week, communities would be stronger and many problems would be easier to solve.
+
+Ask yourself: if you had one free hour every week, how would you use it to help someone?`,
+  questions: [
+    { section: "Reading", q: "What is volunteering?", options: ["A paid job", "Giving time and skills to help others without pay", "A type of school exam", "Selling things to neighbors"], answer: 1 },
+    { q: "According to research, how do volunteers themselves benefit?", options: ["They earn more money", "Lower stress, stronger friendships and more purpose", "They become famous", "They sleep less"], answer: 1 },
+    { q: "Which skill does the text mention young people can gain?", options: ["Driving", "Teamwork", "Cooking", "Swimming"], answer: 1 },
+    { q: "Which is an example of online volunteering?", options: ["Cleaning a park", "Translating documents for a charity", "Visiting a hospital", "Building a house"], answer: 1 },
+    { q: "What does the writer suggest about time?", options: ["You need many hours every day", "Even one hour a week can make a difference", "Only retired people can volunteer", "Busy people should not volunteer"], answer: 1 },
+    { section: "Grammar", q: "If I ___ rich, I would build a school.", options: ["am", "was/were", "will be", "would be"], answer: 1 },
+    { q: "What ___ you do if you found a wallet in the street?", options: ["will", "would", "did", "do"], answer: 1 },
+    { q: "If I were you, I ___ to the doctor.", options: ["will go", "go", "would go", "went"], answer: 2 }
+  ],
+  speaking: "If you could volunteer anywhere, where would you volunteer and why? Use the second conditional.",
+  writing: { prompt: "If you had one free hour every week, how would you use it to help your community? Explain your plan and its benefits.", minWords: 150 }
+},
+{
+  id: "b2-06", track: "english", group: "B2",
+  title: "Artificial Intelligence in Everyday Life", grammar: {
+    title: "Reported speech",
+    explain: `Use REPORTED SPEECH to tell what someone said. Usually the verb moves one step back in time:
+
+present simple → past simple: "I like AI." → She said (that) she liked AI.
+present continuous → past continuous: "I am studying." → He said he was studying.
+will → would: "I will help." → She said she would help.
+past simple → past perfect: "I bought a phone." → He said he had bought a phone.
+
+Questions: "Do you use AI?" → She asked if I used AI. "Where do you live?" → He asked where I lived.`,
+    examples: ["My teacher said that practice was the key.", "She told me she would call later.", "He asked me what I was doing."],
+    fa: "نقل قول غیرمستقیم: فعل یک درجه به گذشته می‌رود."
+  },
+  vocab: [
+    { w: "artificial intelligence (AI)", fa: "هوش مصنوعی", ex: "AI can translate languages." },
+    { w: "accurate", fa: "دقیق", ex: "The translation was not always accurate." },
+    { w: "rely on", fa: "تکیه کردن بر", ex: "Don't rely on AI for everything." },
+    { w: "privacy", fa: "حریم خصوصی", ex: "Protect your privacy online." },
+    { w: "replace", fa: "جایگزین کردن", ex: "Will AI replace teachers?" },
+    { w: "critical thinking", fa: "تفکر انتقادی", ex: "Critical thinking helps you check information." }
+  ],
+  reading: `
+Artificial intelligence, or AI, is no longer something that only appears in science-fiction films. Many people use it every day without noticing: when a phone suggests the next word in a message, when a map app finds the fastest route, or when a website translates a page into another language.
+
+In education, AI tools can explain difficult topics, give practice questions and correct grammar. A student in Kabul told a journalist that an AI tutor had helped her understand algebra when she had no teacher available. "It was like having a patient teacher at any hour," she said.
+
+However, experts warn that AI has limits. It can sound very confident even when its answers are not accurate. A university professor explained that students sometimes copied AI answers without checking them and repeated mistakes in their essays. For this reason, she said, critical thinking was more important than ever.
+
+There are other concerns, too. Some people worry about privacy, because many AI tools collect information from users. Others ask whether AI will replace human jobs. Most researchers believe that AI will change many jobs rather than completely replace them, and that people who learn to use these tools wisely will have an advantage.
+
+The key message is simple: AI can be a powerful assistant, but it should not do our thinking for us.`,
+  questions: [
+    { section: "Reading", q: "Which is an everyday example of AI mentioned in the text?", options: ["A bicycle", "A map app finding the fastest route", "A paper book", "A television"], answer: 1 },
+    { q: "How did AI help the student in Kabul?", options: ["It found her a job", "It helped her understand algebra", "It paid her fees", "It wrote her essays"], answer: 1 },
+    { q: "What problem did the professor describe?", options: ["Students copied AI answers without checking them", "AI was too slow", "Students didn't use AI", "AI only works in English"], answer: 0 },
+    { q: "What do most researchers believe about jobs?", options: ["AI will replace all jobs", "AI will change many jobs rather than completely replace them", "AI has no effect on jobs", "Only doctors will lose jobs"], answer: 1 },
+    { q: "What is the key message of the text?", options: ["Never use AI", "AI should do all our homework", "AI is a useful assistant, but we must still think for ourselves", "AI is always accurate"], answer: 2 },
+    { section: "Grammar", q: "\"I am tired.\" → She said she ___ tired.", options: ["is", "was", "will be", "has been"], answer: 1 },
+    { q: "\"I will call you.\" → He said he ___ call me.", options: ["will", "would", "can", "calls"], answer: 1 },
+    { q: "\"Where do you study?\" → She asked me where I ___.", options: ["study", "studied", "do study", "am studying"], answer: 1 }
+  ],
+  speaking: "Report a conversation you had recently: what did the other person say, and what did you answer? Use reported speech.",
+  writing: { prompt: "Write an opinion essay: Is AI more helpful or more harmful for students? Give reasons and an example, and include one sentence in reported speech.", minWords: 160 }
+},
+
+// ---------- C1 3–4 ----------
+{
+  id: "c1-03", track: "english", group: "C1",
+  title: "The Ethics of Gene Editing",
+  grammar: {
+    title: "Hedging language (academic caution)",
+    explain: `Academic writers avoid sounding too certain. This is called HEDGING.
+
+Modal verbs: may, might, could ("This could lead to new treatments.")
+Verbs: appear, seem, suggest, indicate ("The results suggest that...")
+Adverbs: possibly, probably, arguably, potentially, to some extent
+Phrases: "It is possible that...", "There is some evidence that..."
+
+Compare: "Gene editing will cure all diseases." (too strong)
+→ "Gene editing may eventually help to treat some genetic diseases." (hedged, academic)`,
+    examples: ["The data appear to support this theory.", "This is arguably the most important discovery of the decade.", "Further research is likely to be needed."],
+    fa: "در نوشتن علمی برای احتیاط از may، might، suggest، arguably و غیره استفاده می‌کنیم."
+  },
+  vocab: [
+    { w: "inherited", fa: "ارثی", ex: "Some diseases are inherited from parents." },
+    { w: "consent", fa: "رضایت", ex: "Patients must give informed consent." },
+    { w: "unintended", fa: "ناخواسته", ex: "The change had unintended effects." },
+    { w: "regulate", fa: "تنظیم کردن (با قانون)", ex: "Governments regulate medical research." },
+    { w: "controversial", fa: "بحث‌برانگیز", ex: "The decision was highly controversial." },
+    { w: "therapy", fa: "درمان", ex: "Gene therapy may treat rare diseases." }
+  ],
+  reading: `
+In 2012, scientists described a tool called CRISPR-Cas9, which allows researchers to cut and modify DNA with remarkable precision. Its developers, Jennifer Doudna and Emmanuelle Charpentier, received the Nobel Prize in Chemistry in 2020. The technology is relatively cheap and easy to use, and it has rapidly transformed biological research.
+
+The potential benefits are considerable. Gene editing may eventually allow doctors to treat inherited diseases such as sickle cell disease, and in 2023 the first CRISPR-based therapy for this condition was approved in the United Kingdom and the United States. In agriculture, edited crops could potentially resist drought or disease, which may be particularly valuable in regions affected by climate change.
+
+Yet the technology also raises profound ethical questions. Editing the cells of a single adult patient affects only that person; editing embryos, by contrast, creates changes that would be passed on to future generations who cannot give consent. In 2018, a researcher in China announced that he had edited the genes of twin babies, provoking international condemnation, and he was later sentenced to prison.
+
+Critics also warn of unintended consequences: an edit might affect other parts of the genome in ways that are not yet understood. Others fear a future in which wealthy families could select "enhanced" traits for their children, arguably deepening social inequality.
+
+Most scientists appear to agree that gene editing should be carefully regulated rather than banned. The central challenge, it seems, is not whether we can change the code of life, but how wisely we decide to use that power.`,
+  questions: [
+    { section: "Reading", q: "Why did Doudna and Charpentier receive a Nobel Prize?", options: ["For discovering DNA", "For developing the CRISPR-Cas9 gene-editing tool", "For curing cancer", "For cloning animals"], answer: 1 },
+    { q: "Why is editing embryos considered more ethically serious than editing an adult's cells?", options: ["It is cheaper", "Changes are passed on to future generations who cannot consent", "It is faster", "It only affects plants"], answer: 1 },
+    { q: "What happened in 2018?", options: ["The first crop was edited", "A researcher announced he had edited the genes of twin babies", "CRISPR was banned worldwide", "A cure for all diseases was found"], answer: 1 },
+    { q: "What social concern do critics raise?", options: ["Gene editing is too slow", "Wealthy families might choose enhanced traits, increasing inequality", "Farmers will lose jobs", "Hospitals will close"], answer: 1 },
+    { q: "What is the writer's overall position?", options: ["Gene editing should be banned completely", "Gene editing should be used without limits", "Gene editing should be carefully regulated and used wisely", "Gene editing is unimportant"], answer: 2 },
+    { section: "Grammar", q: "Which sentence is best hedged for academic writing?", options: ["This drug cures everyone.", "This drug may help some patients.", "This drug is perfect.", "This drug always works."], answer: 1 },
+    { q: "\"The results ___ that the method is effective.\" Choose the hedging verb.", options: ["prove", "suggest", "guarantee", "show clearly"], answer: 1 },
+    { q: "Which word is a hedging adverb?", options: ["definitely", "arguably", "certainly", "always"], answer: 1 }
+  ],
+  speaking: "Present both sides of the gene-editing debate in two minutes, then give your own careful (hedged) opinion.",
+  writing: { prompt: "Write an academic essay: Should gene editing of human embryos be allowed? Discuss benefits and risks, and use hedging language throughout.", minWords: 220 }
+},
+{
+  id: "c1-04", track: "english", group: "C1",
+  title: "Why We Procrastinate",
+  grammar: {
+    title: "Inversion for emphasis",
+    explain: `In formal English, some negative or limiting words at the start of a sentence cause INVERSION (auxiliary before subject), like a question:
+
+Never have I seen such a beautiful view.
+Rarely do students finish their work early.
+Not only did she pass, but she also won a prize.
+Only when the deadline approached did he start working.
+Hardly had I arrived when it started to rain.
+
+This makes writing more emphatic and is useful in C1 essays and TOEFL writing.`,
+    examples: ["Seldom do we think about the reasons for our habits.", "Not only is procrastination stressful, but it also wastes time.", "Only after the exam did she realize her mistake."],
+    fa: "با کلمه‌های منفی مثل Never، Rarely، Not only در اول جمله، فعل کمکی پیش از فاعل می‌آید."
+  },
+  vocab: [
+    { w: "procrastinate", fa: "کار را به تعویق انداختن", ex: "I tend to procrastinate when a task is boring." },
+    { w: "deadline", fa: "مهلت، آخرین تاریخ", ex: "The deadline is on Friday." },
+    { w: "anxiety", fa: "اضطراب، نگرانی", ex: "Difficult tasks can cause anxiety." },
+    { w: "short-term", fa: "کوتاه‌مدت", ex: "Short-term pleasure can cause long-term problems." },
+    { w: "self-compassion", fa: "مهربانی با خود", ex: "Self-compassion reduces procrastination." },
+    { w: "break down", fa: "تقسیم کردن (به بخش‌های کوچک)", ex: "Break the project down into small steps." }
+  ],
+  reading: `
+Almost everyone has delayed an important task while doing something less important instead: tidying a desk before writing an essay, or watching "just one more" video. Researchers estimate that around one in five adults procrastinates chronically. Yet procrastination is widely misunderstood. It is not, as many assume, simply a matter of laziness or poor time management.
+
+According to a growing body of psychological research, procrastination is primarily a problem of emotion regulation. When a task triggers unpleasant feelings — boredom, anxiety, confusion or fear of failure — avoiding it brings immediate relief. That short-term relief rewards the avoidance, so the pattern is repeated. Not only does the task remain unfinished, but the guilt that follows can make the next attempt even harder.
+
+This insight suggests different solutions. Rather than relying on willpower alone, people can reduce the emotional cost of starting. Breaking a large project down into small, concrete steps makes it seem less threatening. Committing to work for only ten minutes often lowers resistance enough to begin; frequently, momentum then carries the person further.
+
+Perhaps surprisingly, self-compassion also helps. In one well-known study, students who forgave themselves for procrastinating before a first exam procrastinated less before the next one. Harsh self-criticism, by contrast, tends to increase the negative emotions that cause avoidance in the first place.
+
+Seldom is procrastination solved by working harder. More often, it is solved by understanding why we avoid what we avoid — and treating ourselves with a little more kindness.`,
+  questions: [
+    { section: "Reading", q: "According to the text, what is procrastination mainly about?", options: ["Laziness", "Poor time management only", "Regulating unpleasant emotions", "Lack of intelligence"], answer: 2 },
+    { q: "Why is avoidance repeated?", options: ["Because it brings immediate relief, which rewards it", "Because tasks become easier", "Because teachers allow it", "Because people forget"], answer: 0 },
+    { q: "Which strategy does the text recommend?", options: ["Working all night", "Committing to just ten minutes to begin", "Waiting for motivation", "Criticizing yourself strongly"], answer: 1 },
+    { q: "What did the study about self-forgiveness find?", options: ["Students who forgave themselves procrastinated less next time", "Forgiveness made students lazier", "There was no effect", "Students failed the next exam"], answer: 0 },
+    { q: "The word \"momentum\" in paragraph 3 is closest in meaning to:", options: ["fear", "the force that keeps something moving", "a short break", "a deadline"], answer: 1 },
+    { section: "Grammar", q: "Choose the correct inversion:", options: ["Never I have seen this.", "Never have I seen this.", "Never seen I have this.", "I never have seen this."], answer: 1 },
+    { q: "Not only ___ late, but he also forgot his book.", options: ["he was", "was he", "he is", "did he was"], answer: 1 },
+    { q: "Only when the bell rang ___ the students leave.", options: ["did", "do", "they", "were"], answer: 0 }
+  ],
+  speaking: "Explain why you sometimes procrastinate and present a three-step plan to stop. Use at least one inversion.",
+  writing: { prompt: "Write an essay explaining the real causes of procrastination and practical solutions. Use at least two inversions for emphasis.", minWords: 220 }
+},
+
+// ---------- GED: one more per subject ----------
+{
+  id: "ged-rla-03", track: "ged", group: "RLA",
+  title: "RLA 3: Grammar and Language Editing", titleFa: "",
+  intro: "Part of the GED RLA test asks you to choose the correct word or punctuation in a passage (\"drop-down\" questions). This lesson practices the most common errors.",
+  vocab: [
+    { w: "subject-verb agreement", fa: "هماهنگی فاعل و فعل", ex: "The list of items is long." },
+    { w: "run-on sentence", fa: "جمله‌ی بدون نقطه‌گذاری درست", ex: "Fix run-on sentences with a period." },
+    { w: "fragment", fa: "جمله‌ی ناقص", ex: "\"Because I was tired.\" is a fragment." },
+    { w: "homophone", fa: "کلمه‌های هم‌صدا", ex: "\"their, there, they're\" are homophones." },
+    { w: "transition", fa: "کلمه‌ی ربط", ex: "\"However\" is a transition word." }
+  ],
+  reading: `
+COMMON GED LANGUAGE ERRORS
+
+1. Subject–verb agreement: the verb must match the real subject.
+✗ The box of books are heavy. ✓ The box of books is heavy. (subject = box)
+
+2. Run-on sentences: two complete sentences joined without correct punctuation.
+✗ I studied all night I was tired. ✓ I studied all night, so I was tired. / I studied all night. I was tired.
+
+3. Fragments: an incomplete sentence.
+✗ Because the store was closed. ✓ We went home because the store was closed.
+
+4. Homophones: their (belongs to them), there (place), they're (they are); its (belongs to it), it's (it is); your / you're.
+
+5. Transitions: choose the word that shows the right relationship.
+Contrast: however, although. Result: therefore, as a result. Addition: moreover, in addition.
+
+6. Commas: after an introductory phrase ("After lunch, we left.") and in a list ("apples, oranges, and pears").`,
+  questions: [
+    { q: "Choose the correct sentence.", options: ["The students in the class is ready.", "The students in the class are ready.", "The students in the class be ready.", "The students in the class was ready."], answer: 1, explain: "The subject is 'students' (plural), so the verb is 'are'." },
+    { q: "Which is a sentence fragment?", options: ["She left early.", "Although she left early.", "She left early because she was sick.", "Leave early."], answer: 1, explain: "'Although she left early' is not a complete thought." },
+    { q: "Choose the correct word: ___ going to the library after school.", options: ["Their", "There", "They're", "Theyre"], answer: 2, explain: "They're = they are." },
+    { q: "Fix the run-on: \"It was raining we stayed inside.\"", options: ["It was raining we, stayed inside.", "It was raining, so we stayed inside.", "It was raining so, we stayed inside.", "It was, raining we stayed inside."], answer: 1, explain: "Use a comma + so to join two complete sentences." },
+    { q: "The plan was expensive. ___, it was approved.", options: ["Therefore", "However", "Similarly", "For example"], answer: 1, explain: "'However' shows contrast between expensive and approved." },
+    { q: "Choose the correct sentence.", options: ["The company changed it's logo.", "The company changed its logo.", "The company changed its' logo.", "The company changed it is logo."], answer: 1, explain: "'Its' (no apostrophe) shows possession." }
+  ],
+  writing: { prompt: "Write a paragraph (6–8 sentences) about your daily routine. Then check it yourself for subject–verb agreement, run-ons and fragments.", promptFa: "", minWords: 70 }
+},
+{
+  id: "ged-math-03", track: "ged", group: "Math",
+  title: "Math 3: Area, Perimeter and Volume", titleFa: "",
+  intro: "Geometry is part of GED Math. A formula sheet is given in the test, but you must know how to use it.",
+  vocab: [
+    { w: "perimeter", fa: "محیط", ex: "The perimeter is the distance around a shape." },
+    { w: "area", fa: "مساحت", ex: "Area is measured in square units." },
+    { w: "volume", fa: "حجم", ex: "Volume is measured in cubic units." },
+    { w: "radius", fa: "شعاع", ex: "The radius is half of the diameter." },
+    { w: "rectangle", fa: "مستطیل", ex: "A rectangle has four right angles." }
+  ],
+  reading: `
+KEY FORMULAS
+• Rectangle: Perimeter = 2(length + width). Area = length × width.
+• Triangle: Area = ½ × base × height.
+• Circle: Circumference = 2πr. Area = πr². (π ≈ 3.14)
+• Rectangular box: Volume = length × width × height.
+• Cylinder: Volume = πr²h.
+
+EXAMPLE 1: A room is 5 m long and 4 m wide.
+Perimeter = 2(5 + 4) = 18 m. Area = 5 × 4 = 20 m².
+
+EXAMPLE 2: A circle has a radius of 3 cm.
+Area = 3.14 × 3² = 3.14 × 9 = 28.26 cm².
+
+EXAMPLE 3: A water tank is 2 m long, 1.5 m wide and 1 m high.
+Volume = 2 × 1.5 × 1 = 3 m³.
+
+TIP: Always check the units. Perimeter → m, area → m², volume → m³.`,
+  questions: [
+    { q: "A rectangle is 8 cm long and 3 cm wide. What is its perimeter?", options: ["11 cm", "22 cm", "24 cm", "24 cm²"], answer: 1, explain: "2(8 + 3) = 22 cm" },
+    { q: "What is the area of the same rectangle (8 cm × 3 cm)?", options: ["11 cm²", "22 cm²", "24 cm²", "48 cm²"], answer: 2, explain: "8 × 3 = 24 cm²" },
+    { q: "A triangle has a base of 10 m and a height of 6 m. What is its area?", options: ["16 m²", "30 m²", "60 m²", "36 m²"], answer: 1, explain: "½ × 10 × 6 = 30 m²" },
+    { q: "A circle has a radius of 5 cm. What is its area? (π ≈ 3.14)", options: ["15.7 cm²", "31.4 cm²", "78.5 cm²", "25 cm²"], answer: 2, explain: "3.14 × 25 = 78.5 cm²" },
+    { q: "A box is 4 m × 3 m × 2 m. What is its volume?", options: ["9 m³", "14 m³", "24 m³", "24 m²"], answer: 2, explain: "4 × 3 × 2 = 24 m³" },
+    { q: "A garden is 12 m long and 5 m wide. Fencing costs $4 per meter. How much does fencing cost?", options: ["$68", "$136", "$240", "$34"], answer: 1, explain: "Perimeter = 2(12 + 5) = 34 m; 34 × $4 = $136" }
+  ],
+  writing: { prompt: "Measure a room or table at home. Write its length and width, then calculate the perimeter and area step by step.", promptFa: "", minWords: 30 }
+},
+{
+  id: "ged-sci-03", track: "ged", group: "Science",
+  title: "Science 3: Energy and Ecosystems", titleFa: "",
+  intro: "GED Science often asks about food chains, energy flow and how changes in one part of an ecosystem affect the rest.",
+  vocab: [
+    { w: "producer", fa: "تولیدکننده (گیاه)", ex: "Plants are producers." },
+    { w: "consumer", fa: "مصرف‌کننده (حیوان)", ex: "A rabbit is a primary consumer." },
+    { w: "decomposer", fa: "تجزیه‌کننده", ex: "Fungi are decomposers." },
+    { w: "food chain", fa: "زنجیره‌ی غذایی", ex: "Grass → rabbit → fox is a food chain." },
+    { w: "ecosystem", fa: "اکوسیستم، زیست‌بوم", ex: "A forest is an ecosystem." }
+  ],
+  reading: `
+ENERGY IN ECOSYSTEMS
+All energy in most ecosystems starts with the Sun. PRODUCERS (plants, algae) use sunlight to make food through photosynthesis.
+
+CONSUMERS eat other organisms:
+• Primary consumers (herbivores) eat plants — e.g., rabbits, grasshoppers.
+• Secondary consumers eat primary consumers — e.g., snakes, small birds.
+• Tertiary consumers eat secondary consumers — e.g., eagles.
+DECOMPOSERS (bacteria, fungi) break down dead organisms and return nutrients to the soil.
+
+THE 10% RULE: Only about 10% of the energy at one level passes to the next level; the rest is used for life processes or lost as heat. That's why there are fewer top predators than plants.
+
+EXAMPLE FOOD CHAIN: grass (10,000 units of energy) → grasshopper (1,000) → frog (100) → snake (10).
+
+CHANGES AFFECT EVERYTHING: If a disease kills many frogs, grasshoppers may increase (fewer predators) and snakes may decrease (less food).`,
+  questions: [
+    { q: "Where does energy in most ecosystems originally come from?", options: ["Water", "The Sun", "Soil", "Animals"], answer: 1 },
+    { q: "Which organism is a producer?", options: ["Rabbit", "Mushroom", "Grass", "Eagle"], answer: 2 },
+    { q: "What is the role of decomposers?", options: ["Make food from sunlight", "Break down dead organisms and return nutrients", "Hunt other animals", "Pollinate flowers"], answer: 1 },
+    { q: "If grass has 5,000 units of energy, about how much reaches the grasshopper?", options: ["5,000", "2,500", "500", "50"], answer: 2, explain: "About 10% passes to the next level: 10% of 5,000 = 500." },
+    { q: "In the chain grass → grasshopper → frog → snake, what happens if frogs disappear?", options: ["Grasshoppers decrease and snakes increase", "Grasshoppers increase and snakes decrease", "Nothing changes", "Grass increases and snakes increase"], answer: 1 },
+    { q: "Why are there fewer top predators than plants?", options: ["Predators are lazy", "Energy decreases at each level of the food chain", "Plants eat predators", "Predators live longer"], answer: 1 }
+  ],
+  writing: { prompt: "Create a food chain with four living things from Afghanistan (for example, from a mountain or farm area). Explain what would happen if one of them disappeared.", promptFa: "", minWords: 60 }
+},
+{
+  id: "ged-soc-03", track: "ged", group: "Social",
+  title: "Social Studies 3: The Bill of Rights and Citizens' Rights", titleFa: "",
+  intro: "GED Social Studies includes questions about the US Constitution's amendments and the rights of citizens.",
+  vocab: [
+    { w: "amendment", fa: "اصلاحیه، متمم (قانون اساسی)", ex: "The First Amendment protects free speech." },
+    { w: "freedom of speech", fa: "آزادی بیان", ex: "Freedom of speech is protected by law." },
+    { w: "trial", fa: "محاکمه", ex: "Everyone has the right to a fair trial." },
+    { w: "jury", fa: "هیئت منصفه", ex: "The jury decided the case." },
+    { w: "vote", fa: "رأی دادن", ex: "Citizens vote in elections." }
+  ],
+  reading: `
+THE BILL OF RIGHTS (1791) — the first ten amendments to the US Constitution. Some key rights:
+• 1st Amendment: freedom of religion, speech, press, peaceful assembly, and the right to petition the government.
+• 2nd Amendment: the right to keep and bear arms.
+• 4th Amendment: protection against unreasonable searches and seizures (police generally need a warrant).
+• 5th Amendment: a person cannot be forced to testify against himself or herself; due process of law.
+• 6th Amendment: the right to a speedy, public trial, a lawyer, and an impartial jury.
+• 8th Amendment: no cruel and unusual punishment.
+
+LATER AMENDMENTS ABOUT VOTING
+• 15th Amendment (1870): voting cannot be denied because of race.
+• 19th Amendment (1920): voting cannot be denied because of sex (women's right to vote).
+• 26th Amendment (1971): voting age lowered to 18.
+
+RESPONSIBILITIES OF CITIZENS: obey laws, pay taxes, serve on a jury when called, and participate in democracy by voting.`,
+  questions: [
+    { q: "Which amendment protects freedom of speech and religion?", options: ["1st", "4th", "8th", "19th"], answer: 0 },
+    { q: "Police usually need a warrant to search a home. Which amendment is this?", options: ["2nd", "4th", "6th", "26th"], answer: 1 },
+    { q: "Which amendment gave women the right to vote?", options: ["15th", "19th", "26th", "1st"], answer: 1 },
+    { q: "What did the 26th Amendment do?", options: ["Ended slavery", "Lowered the voting age to 18", "Created the Senate", "Protected the press"], answer: 1 },
+    { q: "A person accused of a crime has the right to a lawyer and a fair jury. Which amendment?", options: ["1st", "5th", "6th", "8th"], answer: 2 },
+    { q: "Which is a responsibility (not a right) of citizens?", options: ["Freedom of speech", "Serving on a jury when called", "Freedom of religion", "A fair trial"], answer: 1 }
+  ],
+  writing: { prompt: "Which right in the Bill of Rights do you think is most important? Explain why, with an example.", promptFa: "", minWords: 70 }
+}
+);
