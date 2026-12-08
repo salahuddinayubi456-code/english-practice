@@ -1787,3 +1787,1646 @@ RESPONSIBILITIES OF CITIZENS: obey laws, pay taxes, serve on a jury when called,
   writing: { prompt: "Which right in the Bill of Rights do you think is most important? Explain why, with an example.", promptFa: "", minWords: 70 }
 }
 );
+
+// ===== Batch 4: B1 lessons 17–30 (harder texts, more grammar) =====
+window.LESSONS.push(
+{
+  id: "b1-17", track: "english", group: "B1",
+  title: "Moving to a New City", grammar: {
+    title: "Present perfect vs. past simple",
+    explain: `PAST SIMPLE = a finished time or a specific moment: "I moved to Herat in 2021." "She arrived yesterday."
+PRESENT PERFECT = connection to now, no finished time: "I have lived here for three years." (still here) "She has made many friends." (result now)
+
+Time words with past simple: yesterday, last year, in 2020, ago, when I was a child.
+Time words with present perfect: for, since, ever, never, already, yet, just, so far, recently.
+
+for + a period: for two years, for a month. since + a starting point: since 2021, since Monday.`,
+    examples: ["We moved here two years ago, and we have been happy since then.", "Have you visited the old city yet? — Yes, I went there last week.", "She has worked at the bank since 2022."],
+    fa: "گذشته‌ی ساده برای زمان تمام‌شده؛ حال کامل برای کاری که با حالا ارتباط دارد. for برای مدت، since برای شروع."
+  },
+  vocab: [
+    { w: "adjust", fa: "عادت کردن، خود را وفق دادن", ex: "It took months to adjust to the new city." },
+    { w: "homesick", fa: "دلتنگ خانه و وطن", ex: "She felt homesick during the first winter." },
+    { w: "unfamiliar", fa: "ناآشنا", ex: "Everything in the market was unfamiliar." },
+    { w: "accent", fa: "لهجه", ex: "People there speak with a different accent." },
+    { w: "gradually", fa: "کم‌کم، به تدریج", ex: "Gradually, she found her way around." },
+    { w: "belong", fa: "تعلق داشتن", ex: "Now she feels she belongs here." }
+  ],
+  reading: `
+Three years ago, Farida's family moved from a small village in Ghazni to Kabul, because her father found a job in a construction company. Farida was fourteen at the time, and she remembers the first day clearly: the traffic was louder than anything she had heard before, the streets were crowded, and even the bread tasted different.
+
+The first months were not easy. She felt homesick and missed her grandmother, her friends and the quiet evenings in the village. People in the city spoke quickly, and some of them laughed at her village accent. "I didn't want to talk to anyone," she says. "I stayed at home and read the same books again and again."
+
+Things began to change when a neighbor invited her to join a small sewing and English class for girls. At first Farida only listened, but gradually she started to ask questions and make friends. Since then, she has learned to use a computer, she has improved her English, and she has even helped two younger girls who moved from the provinces.
+
+Farida has visited her village twice since she left. Each time, she has noticed how much she has changed. "I still love the village," she says, "but I have also found a place where I belong here. Moving taught me that home is not only a place — it is also the people who welcome you."
+
+Today, when she meets someone who has just arrived in the city, she always remembers her own first day and tries to be the friend she needed.`,
+  questions: [
+    { section: "Reading", q: "Why did Farida's family move to Kabul?", options: ["To study", "Her father found a job", "To visit relatives", "Her grandmother was sick"], answer: 1 },
+    { q: "Why didn't Farida want to talk to people at first?", options: ["She was ill", "Some people laughed at her accent", "She didn't speak Dari", "She was too busy"], answer: 1 },
+    { q: "What changed her situation?", options: ["A new school", "A neighbor invited her to a class", "Her family moved back", "She got a job"], answer: 1 },
+    { q: "What has Farida done since then?", options: ["She has stopped reading", "She has learned computer skills and helped other girls", "She has moved to another city", "She has forgotten her village"], answer: 1 },
+    { q: "What did moving teach her?", options: ["Cities are always better", "Home is also the people who welcome you", "Villages are boring", "It is better not to make friends"], answer: 1 },
+    { section: "Grammar", q: "They ___ to Kabul three years ago.", options: ["have moved", "moved", "have been moving", "move"], answer: 1 },
+    { q: "She ___ two younger girls since she arrived.", options: ["helped", "has helped", "helps", "was helping"], answer: 1 },
+    { q: "I have known her ___ 2022.", options: ["for", "since", "ago", "during"], answer: 1 },
+    { q: "___ you ever ___ to Mazar-e Sharif?", options: ["Did / went", "Have / been", "Have / went", "Did / been"], answer: 1 },
+    { q: "Choose the correct sentence:", options: ["I have seen him yesterday.", "I saw him yesterday.", "I have saw him yesterday.", "I see him yesterday."], answer: 1 }
+  ],
+  speaking: "Talk about a big change in your life. When did it happen, and how have you changed since then? Use the past simple and the present perfect.",
+  writing: { prompt: "Write about a time you went somewhere new (a school, a city, a class). Describe how you felt at first and what has changed since then.", minWords: 110 }
+},
+{
+  id: "b1-18", track: "english", group: "B1",
+  title: "A Family Bakery", grammar: {
+    title: "Present perfect continuous (have been + -ing)",
+    explain: `Use the PRESENT PERFECT CONTINUOUS for an activity that started in the past and is still continuing, or has just stopped, with focus on HOW LONG:
+"They have been baking bread since five o'clock." "I've been waiting for an hour!"
+
+Form: have/has + been + verb-ing.
+Use it with for/since and "How long...?": "How long have you been learning English?"
+
+Compare: "I have read three books" (result, how many) vs. "I have been reading all day" (activity, how long).
+Stative verbs (know, like, believe, own) are not used in the continuous: "I have known him for years" — NOT "have been knowing".`,
+    examples: ["My uncle has been running the bakery for twenty years.", "You look tired. Have you been working all night?", "It has been raining since morning."],
+    fa: "حال کامل استمراری برای کاری که از گذشته شروع شده و هنوز ادامه دارد؛ تأکید بر مدت زمان."
+  },
+  vocab: [
+    { w: "dough", fa: "خمیر", ex: "He kneads the dough by hand." },
+    { w: "oven", fa: "تنور، داش", ex: "The bread is baked in a clay oven." },
+    { w: "customer", fa: "مشتری", ex: "Regular customers come every morning." },
+    { w: "flour", fa: "آرد", ex: "They buy flour in large bags." },
+    { w: "profit", fa: "فایده، منفعت", ex: "The small profit supports the family." },
+    { w: "generation", fa: "نسل", ex: "The bakery has passed through three generations." }
+  ],
+  reading: `
+In a narrow street in old Kabul, there is a small bakery with a blue door. Every morning, long before sunrise, the smell of fresh naan fills the street. Haji Rahim and his sons have been running this bakery for more than thirty years. Before that, Haji Rahim's father baked bread in the same place, so the bakery has passed through three generations.
+
+The work starts at four o'clock. One son mixes flour, water, salt and yeast into dough, while another heats the tandoor, a deep clay oven. Haji Rahim shapes each piece of dough by hand and slaps it onto the hot wall of the oven. A few minutes later, the bread comes out golden and soft. "I have been doing this since I was twelve," he says, "and my hands still remember everything."
+
+The family's customers are mostly neighbors, and many of them have been buying bread here for decades. Some come with their children, who will probably become customers too. During difficult years, when prices of flour went up, the family sometimes made very little profit. Still, they kept their prices low, because they knew that many families depended on cheap bread.
+
+Recently, the youngest son has been trying something new. He has been posting photos and short videos of the baking process on social media, and the bakery has received orders for weddings and celebrations. "My father thinks the internet is strange," he laughs, "but he likes the new customers."
+
+When asked about the secret of their success, Haji Rahim answers simply: "Good flour, a hot oven, and honesty."`,
+  questions: [
+    { section: "Reading", q: "How long has the family been running the bakery?", options: ["Ten years", "More than thirty years", "Five years", "One year"], answer: 1 },
+    { q: "What is a tandoor?", options: ["A type of flour", "A deep clay oven", "A bread knife", "A shop"], answer: 1 },
+    { q: "Why did the family keep prices low in difficult years?", options: ["They had too much flour", "Many families depended on cheap bread", "The government told them", "They wanted to close the bakery"], answer: 1 },
+    { q: "What has the youngest son been doing recently?", options: ["Studying abroad", "Posting photos and videos on social media", "Opening a second bakery", "Selling flour"], answer: 1 },
+    { q: "According to Haji Rahim, what is the secret of success?", options: ["Advertising", "Good flour, a hot oven and honesty", "High prices", "New machines"], answer: 1 },
+    { section: "Grammar", q: "She ___ English for two years.", options: ["has been studying", "is studying", "studied since", "have been study"], answer: 0 },
+    { q: "How long ___ you ___ here?", options: ["did / wait", "have / been waiting", "are / waiting", "have / waiting"], answer: 1 },
+    { q: "I ___ him since we were children.", options: ["have been knowing", "have known", "am knowing", "knew since"], answer: 1 },
+    { q: "Your hands are white! ___ you ___ bread?", options: ["Have / been making", "Did / made", "Are / make", "Have / make"], answer: 0 },
+    { q: "Choose the sentence that focuses on HOW MANY (result):", options: ["I have been writing all morning.", "I have written five emails.", "I have been working since 8.", "It has been raining."], answer: 1 }
+  ],
+  speaking: "Describe a hobby or activity you have been doing for a long time. How long have you been doing it, and why do you like it?",
+  writing: { prompt: "Write about a family business or a job someone in your family has been doing for many years. Use the present perfect continuous at least three times.", minWords: 110 }
+},
+{
+  id: "b1-19", track: "english", group: "B1",
+  title: "The Lost Wallet", grammar: {
+    title: "Past perfect (had + past participle)",
+    explain: `Use the PAST PERFECT for an action that happened BEFORE another action in the past:
+"When I arrived at the bus stop, the bus had already left." (first the bus left, then I arrived)
+
+Form: had + past participle (had gone, had eaten, had seen).
+Common words: already, before, after, by the time, just, never ... before.
+
+Compare:
+"When I arrived, the film started." (I arrived, then it started)
+"When I arrived, the film had started." (it started before I arrived)`,
+    examples: ["She realized she had left her phone at home.", "By the time we got there, the shop had closed.", "I had never seen snow before I visited Bamyan."],
+    fa: "گذشته‌ی کامل برای کاری که پیش از کار دیگری در گذشته اتفاق افتاده بود."
+  },
+  vocab: [
+    { w: "wallet", fa: "بکس پول، کیف جیبی", ex: "He keeps his ID card in his wallet." },
+    { w: "realize", fa: "متوجه شدن", ex: "I realized my mistake too late." },
+    { w: "panic", fa: "وحشت کردن، دستپاچه شدن", ex: "Don't panic; let's look for it." },
+    { w: "honest", fa: "صادق، راستکار", ex: "An honest driver returned the money." },
+    { w: "reward", fa: "پاداش، انعام", ex: "He offered a reward, but she refused it." },
+    { w: "relief", fa: "آسودگی", ex: "What a relief to find it!" }
+  ],
+  reading: `
+It was a hot afternoon when Jawad got out of the taxi near the university gate. He paid the driver, thanked him, and walked quickly towards the building because he was late for an exam. Only when he reached the classroom did he realize that his wallet was missing. He checked his pockets again and again. He had put it on the seat of the taxi when he was paying, and he had forgotten to pick it up.
+
+Jawad began to panic. The wallet didn't contain much money, but it had his student card, his ID card and a photo of his late grandfather, which he had kept for years. By the time the exam finished, he had already imagined the worst: that he would never see the wallet again.
+
+That evening, his phone rang. It was an unknown number. "Is this Jawad?" a man asked. "I think I have something of yours." The taxi driver had found the wallet after Jawad left. He had looked inside, found a business card from Jawad's father's shop, and called the shop to get Jawad's number.
+
+The next morning they met at the same university gate. The driver handed him the wallet; nothing was missing. Jawad felt enormous relief. He tried to give the driver a reward, but the man refused. "Someone returned my bag once when I had lost it," he explained. "Now it's my turn."
+
+Jawad has never forgotten that day. Since then, whenever he finds something that someone has lost, he tries to return it — just as the driver had done for him.`,
+  questions: [
+    { section: "Reading", q: "When did Jawad realize his wallet was missing?", options: ["In the taxi", "When he reached the classroom", "At home in the evening", "Before he left home"], answer: 1 },
+    { q: "Why was the wallet important to him?", options: ["It had a lot of money", "It had his cards and a photo of his late grandfather", "It was very expensive", "It was a gift from a friend"], answer: 1 },
+    { q: "How did the driver find Jawad's number?", options: ["From the university", "He called the shop on a business card in the wallet", "From the police", "From social media"], answer: 1 },
+    { q: "Why did the driver refuse the reward?", options: ["He was rich", "Someone had once returned his lost bag", "He was in a hurry", "Jawad offered too little"], answer: 1 },
+    { q: "What is the main lesson of the story?", options: ["Never take taxis", "Honesty can be passed from person to person", "Wallets are not important", "Exams are stressful"], answer: 1 },
+    { section: "Grammar", q: "When we arrived, the train ___.", options: ["has left", "had left", "leaves", "was leave"], answer: 1 },
+    { q: "She told me she ___ her homework before dinner.", options: ["had finished", "has finished", "finishes", "finishing"], answer: 0 },
+    { q: "By the time the doctor came, the pain ___ .", options: ["had stopped", "has stopped", "stops", "is stopping"], answer: 0 },
+    { q: "I ___ never ___ the sea before I traveled to Karachi.", options: ["have / seen", "had / seen", "did / see", "was / seen"], answer: 1 },
+    { q: "Which action happened first? \"When I called, she had already gone out.\"", options: ["I called", "She went out", "Both at the same time", "Neither"], answer: 1 }
+  ],
+  speaking: "Tell a story about a time you lost something. What had happened before you noticed? Use the past perfect.",
+  writing: { prompt: "Write a story that begins: \"When I got home, I realized that I had ...\". Use the past perfect at least three times.", minWords: 110 }
+},
+{
+  id: "b1-20", track: "english", group: "B1",
+  title: "Choosing a Career", grammar: {
+    title: "Gerunds and infinitives",
+    explain: `Some verbs are followed by a GERUND (verb-ing): enjoy, avoid, finish, mind, practice, consider, suggest, keep.
+"She enjoys solving problems." "Avoid making quick decisions."
+
+Some verbs are followed by an INFINITIVE (to + verb): want, decide, hope, plan, learn, need, agree, promise, would like.
+"I want to become an engineer." "She decided to study medicine."
+
+After PREPOSITIONS always use a gerund: "interested in designing", "good at drawing", "before choosing".
+A gerund can also be the subject: "Choosing a career is not easy."`,
+    examples: ["I'm considering applying to a nursing program.", "He hopes to open his own workshop.", "Learning a new skill takes patience."],
+    fa: "بعضی فعل‌ها بعدشان فعل با ing می‌آید و بعضی to + فعل. بعد از حرف اضافه همیشه ing."
+  },
+  vocab: [
+    { w: "career", fa: "مسیر شغلی، حرفه", ex: "She wants a career in medicine." },
+    { w: "passion", fa: "علاقه‌ی زیاد، شوق", ex: "Follow your passion, but be realistic." },
+    { w: "realistic", fa: "واقع‌بینانه", ex: "Make a realistic plan." },
+    { w: "salary", fa: "معاش، حقوق", ex: "The salary is not the only thing that matters." },
+    { w: "demand", fa: "تقاضا، نیاز بازار", ex: "There is high demand for nurses." },
+    { w: "advice", fa: "مشوره، نصیحت", ex: "Ask for advice from people in that job." }
+  ],
+  reading: `
+Choosing a career is one of the most important decisions in a young person's life, and it can feel overwhelming. Should you follow your passion, choose a job with a good salary, or do what your family expects? Career advisers suggest thinking about four questions before deciding.
+
+First, what do you enjoy doing? Some people enjoy working with numbers, others love helping people, and others prefer creating things with their hands. Making a list of activities that make you lose track of time can reveal useful clues.
+
+Second, what are you good at? Passion is important, but skills matter too. If you are interested in becoming a doctor but you avoid studying biology, you may need to rethink your plan — or decide to work much harder on that subject.
+
+Third, is there demand for this job? Some fields, such as health care, teaching and technology, need many workers in most countries. Researching which jobs are in demand can help you avoid spending years on training for a career with few opportunities.
+
+Fourth, what do people in that job actually do every day? Many students imagine a career in a romantic way. Talking to people who already work in the field, or volunteering for a short time, can show you the reality.
+
+Finally, remember that a career is not a prison. Many adults change jobs several times in their lives. Learning new skills, staying curious and being willing to adapt are often more valuable than choosing the "perfect" job at eighteen.`,
+  questions: [
+    { section: "Reading", q: "How many questions do career advisers suggest thinking about?", options: ["Two", "Three", "Four", "Five"], answer: 2 },
+    { q: "Why does the text suggest listing activities that make you lose track of time?", options: ["To waste less time", "They can show what you enjoy", "To plan holidays", "To choose friends"], answer: 1 },
+    { q: "Which fields does the text say are in demand in most countries?", options: ["Fashion and sports", "Health care, teaching and technology", "Only engineering", "Music and art"], answer: 1 },
+    { q: "Why should you talk to people who already work in a field?", options: ["To get a job immediately", "To see the reality of the job", "To get money", "To avoid studying"], answer: 1 },
+    { q: "What does \"a career is not a prison\" mean?", options: ["Jobs are dangerous", "You can change careers later", "You must never change jobs", "Prisons need workers"], answer: 1 },
+    { section: "Grammar", q: "She enjoys ___ with children.", options: ["to work", "working", "work", "worked"], answer: 1 },
+    { q: "I have decided ___ computer science.", options: ["studying", "to study", "study", "studied"], answer: 1 },
+    { q: "He is interested in ___ his own business.", options: ["to start", "start", "starting", "started"], answer: 2 },
+    { q: "Please avoid ___ during the exam.", options: ["to talk", "talking", "talk", "talked"], answer: 1 },
+    { q: "___ a good career takes time and thought.", options: ["Choose", "Chosen", "Choosing", "To choosing"], answer: 2 }
+  ],
+  speaking: "What career would you like to have? Explain what you enjoy, what you are good at, and what you need to learn. Use gerunds and infinitives.",
+  writing: { prompt: "Write about the career you want. Answer the four questions from the text, and use at least three gerunds and three infinitives.", minWords: 120 }
+},
+{
+  id: "b1-21", track: "english", group: "B1",
+  title: "Weather, Climate and Farming", grammar: {
+    title: "Zero and first conditional; unless, when, as soon as",
+    explain: `ZERO CONDITIONAL — facts and things that are always true: If + present, present.
+"If you heat ice, it melts." "If it doesn't rain, the crops die."
+
+FIRST CONDITIONAL — real possibilities in the future: If + present, will + verb.
+"If it rains next week, the wheat will grow well."
+
+UNLESS = if ... not: "The crops will fail unless it rains." (= if it doesn't rain)
+WHEN / AS SOON AS for things we are sure will happen: "When the snow melts, the rivers will rise."
+Remember: no "will" after if / unless / when / as soon as.`,
+    examples: ["If plants don't get water, they die.", "We will plant the seeds as soon as the ground is warm.", "You won't pass unless you practice."],
+    fa: "شرطی صفر برای حقیقت‌ها؛ شرطی اول برای آینده‌ی ممکن. unless یعنی «اگر ... نه»."
+  },
+  vocab: [
+    { w: "climate", fa: "اقلیم، آب و هوای درازمدت", ex: "The climate is getting warmer." },
+    { w: "harvest", fa: "حاصل، درو", ex: "The harvest was small this year." },
+    { w: "irrigate", fa: "آبیاری کردن", ex: "Farmers irrigate fields with river water." },
+    { w: "seed", fa: "تخم (کاشتنی)", ex: "Drought-resistant seeds need less water." },
+    { w: "drought", fa: "خشکسالی", ex: "The drought lasted two years." },
+    { w: "predict", fa: "پیش‌بینی کردن", ex: "It is hard to predict the weather in spring." }
+  ],
+  reading: `
+Weather and climate are not the same thing. Weather is what happens in the sky today or this week: sun, rain, wind or snow. Climate is the usual pattern of weather in a place over many years. A single cold day doesn't tell us much about climate, but thirty years of rising temperatures do.
+
+For farmers, both are extremely important. In Afghanistan, most farming depends on snow that falls in the mountains during winter. When the snow melts in spring, it fills the rivers and the irrigation channels. If there is little snow, the rivers are low, and farmers cannot irrigate their fields properly. In recent decades, droughts have become more frequent, and many families have lost part of their harvest.
+
+Farmers are learning to adapt. Some are planting seeds that need less water or grow faster. Others are using drip irrigation, which delivers water directly to the roots of plants instead of flooding the whole field. Many villages are also repairing traditional karez channels, which carry water underground and lose less of it to the sun.
+
+Experts also recommend planting trees on hillsides. If there are trees, rainwater soaks into the soil instead of rushing down the slope, and floods are less dangerous. Trees also protect the soil from wind.
+
+No one can stop the weather, but communities can prepare for it. As one farmer in Balkh said: "If we plan together, we will survive the dry years. Unless we change our methods, our children won't be able to farm this land."`,
+  questions: [
+    { section: "Reading", q: "What is the difference between weather and climate?", options: ["There is no difference", "Weather is short-term; climate is the pattern over many years", "Climate is about today only", "Weather is only about rain"], answer: 1 },
+    { q: "Why is mountain snow important for farmers in Afghanistan?", options: ["It makes the mountains beautiful", "Melting snow fills rivers and irrigation channels", "It keeps animals warm", "It stops the wind"], answer: 1 },
+    { q: "What is drip irrigation?", options: ["Flooding the whole field", "Delivering water directly to plant roots", "Using only rain water", "Watering at night"], answer: 1 },
+    { q: "How do trees on hillsides help?", options: ["They make floods worse", "Rainwater soaks into the soil and floods are less dangerous", "They use all the water", "They attract snow"], answer: 1 },
+    { q: "What does the farmer from Balkh mean?", options: ["Farming is impossible", "Planning together and changing methods are necessary", "Children should leave the village", "Dry years are not a problem"], answer: 1 },
+    { section: "Grammar", q: "If you mix blue and yellow, you ___ green.", options: ["will got", "get", "got", "would get"], answer: 1 },
+    { q: "If it ___ tomorrow, we will stay at home.", options: ["will rain", "rains", "rained", "raining"], answer: 1 },
+    { q: "The plants will die ___ you water them.", options: ["if", "unless", "when", "as soon as"], answer: 1 },
+    { q: "I'll call you as soon as I ___ home.", options: ["will get", "get", "got", "am get"], answer: 1 },
+    { q: "Which sentence is a zero conditional (a general fact)?", options: ["If I see him, I'll tell him.", "If water reaches 100°C, it boils.", "If I were rich, I'd travel.", "If it rains tomorrow, I'll stay home."], answer: 1 }
+  ],
+  speaking: "Explain how weather affects life in your area. Use zero and first conditional sentences, and at least one sentence with \"unless\".",
+  writing: { prompt: "Imagine your village or city faces a dry year. Write a plan: what will people do if there is little rain? Use if, unless, when and as soon as.", minWords: 120 }
+},
+{
+  id: "b1-22", track: "english", group: "B1",
+  title: "How Paper Is Made", grammar: {
+    title: "The passive (present and past simple)",
+    explain: `Use the PASSIVE when the action is more important than who does it, for example in processes and history.
+Present simple passive: am/is/are + past participle. "Paper is made from wood."
+Past simple passive: was/were + past participle. "Paper was invented in China."
+
+Active: "Workers cut the trees." → Passive: "The trees are cut (by workers)."
+Use "by" only when it is important to say who does the action.
+Questions: "Where is paper made?" "When was it invented?"`,
+    examples: ["Rice is grown in many Asian countries.", "The bridge was built in 1950.", "These carpets are woven by hand."],
+    fa: "مجهول ساده: am/is/are یا was/were + اسم مفعول. برای توضیح مراحل ساختن و تاریخ."
+  },
+  vocab: [
+    { w: "invent", fa: "اختراع کردن", ex: "Paper was invented about 2,000 years ago." },
+    { w: "pulp", fa: "خمیر کاغذ", ex: "The wood is turned into pulp." },
+    { w: "fiber", fa: "رشته، الیاف", ex: "Paper is made of plant fibers." },
+    { w: "process", fa: "مراحل، فرایند", ex: "The process takes several days." },
+    { w: "recycle", fa: "بازیافت کردن", ex: "Old newspapers can be recycled." },
+    { w: "spread", fa: "پخش شدن", ex: "The technique spread to other countries." }
+  ],
+  reading: `
+Paper is used every day for books, notebooks, packaging and money, but few people know how it is made. Its history is long and fascinating.
+
+According to Chinese records, paper was developed in China about 2,000 years ago. A court official named Cai Lun is traditionally credited with improving the method around the year 105. Early paper was made from tree bark, old cloth and plant fibers, which were soaked, beaten into a soft mass and spread on screens to dry. For centuries, the technique was kept secret.
+
+Over time, papermaking spread along trade routes. It reached Samarkand in Central Asia in the eighth century, and from there it was taken to Baghdad and other parts of the Islamic world, where large paper mills were built. Much later, the technique was introduced to Europe. Cheap paper helped books and knowledge spread much faster than before.
+
+Today, most paper is made in large factories. First, trees are cut down and the bark is removed. The wood is cut into small chips, which are cooked with water and chemicals until they become pulp. The pulp is cleaned, and sometimes it is whitened. Then it is spread onto huge moving screens, where the water is removed. Finally, the paper is pressed, dried and rolled.
+
+Making paper uses a lot of water and energy, so recycling is important. When old paper is recycled, it is mixed with water, cleaned and turned into pulp again. Many types of paper can be recycled several times.`,
+  questions: [
+    { section: "Reading", q: "Where was paper first developed, according to Chinese records?", options: ["Egypt", "China", "Europe", "Baghdad"], answer: 1 },
+    { q: "What was early paper made from?", options: ["Plastic", "Tree bark, old cloth and plant fibers", "Stone", "Metal"], answer: 1 },
+    { q: "Which Central Asian city did papermaking reach in the eighth century?", options: ["Kabul", "Samarkand", "Delhi", "Cairo"], answer: 1 },
+    { q: "In modern factories, what happens to the wood chips?", options: ["They are burned", "They are cooked with water and chemicals to make pulp", "They are painted", "They are sold as firewood"], answer: 1 },
+    { q: "Why is recycling paper important?", options: ["Paper is dangerous", "Making paper uses a lot of water and energy", "Recycled paper is more expensive", "Old paper cannot be used"], answer: 1 },
+    { section: "Grammar", q: "English ___ in many countries.", options: ["speaks", "is spoken", "spoken", "is speaking"], answer: 1 },
+    { q: "The museum ___ in 1931.", options: ["built", "was built", "is built", "was build"], answer: 1 },
+    { q: "Active: \"They clean the rooms every day.\" Passive:", options: ["The rooms clean every day.", "The rooms are cleaned every day.", "The rooms were cleaning every day.", "The rooms is cleaned every day."], answer: 1 },
+    { q: "When ___ the telephone invented?", options: ["is", "did", "was", "were"], answer: 2 },
+    { q: "These shoes ___ in Herat.", options: ["were made", "made", "was made", "are make"], answer: 0 }
+  ],
+  speaking: "Explain how something is made or done step by step (bread, tea, a carpet). Use the passive.",
+  writing: { prompt: "Describe the process of making something from your culture (e.g., naan, carpets, dried fruit). Use at least five passive sentences.", minWords: 110 }
+},
+{
+  id: "b1-23", track: "english", group: "B1",
+  title: "Great Poets of Our Region", grammar: {
+    title: "Defining and non-defining relative clauses",
+    explain: `DEFINING relative clauses give necessary information (no commas):
+"The poet who wrote these lines was born in Balkh." (which poet? the one who wrote these lines)
+
+NON-DEFINING relative clauses give extra information (with commas). You can remove them and the sentence is still clear:
+"Rumi, who was born in Balkh, is read all over the world."
+
+Use who (people), which (things), where (places), whose (possession), when (time).
+In non-defining clauses you cannot use "that": "Herat, which is an old city, ..." — NOT "Herat, that is ..."`,
+    examples: ["A poet whose books are translated into many languages becomes famous worldwide.", "Balkh, where Rumi was born, is in northern Afghanistan.", "This is the book that I told you about."],
+    fa: "جمله‌ی موصولی تعریفی بدون ویرگول (اطلاعات لازم)؛ غیرتعریفی با ویرگول (اطلاعات اضافه). در غیرتعریفی that نمی‌آید."
+  },
+  vocab: [
+    { w: "poet", fa: "شاعر", ex: "Many Afghans can recite lines from their favorite poet." },
+    { w: "verse", fa: "شعر، بیت", ex: "He memorized a verse by heart." },
+    { w: "translate", fa: "ترجمه کردن", ex: "His poems were translated into English." },
+    { w: "mystic", fa: "عارف", ex: "Rumi was a great mystic poet." },
+    { w: "legacy", fa: "میراث", ex: "Their legacy lives in their poems." },
+    { w: "inspire", fa: "الهام بخشیدن", ex: "Her life inspired many writers." }
+  ],
+  reading: `
+Poetry has a special place in the culture of Afghanistan and the wider Persian-speaking world. At weddings, gatherings and even in everyday conversation, people often quote lines from poets who lived centuries ago.
+
+One of the most famous is Jalaluddin Mohammad Balkhi, who is known in the West as Rumi. He was born in 1207 in the region of Balkh, which today is in northern Afghanistan. When he was a child, his family left the area and eventually settled in Konya, in present-day Turkey, where he became a teacher and a mystic. His long poem, the Masnavi, is one of the most important works of Persian literature. Today Rumi's poems, which have been translated into dozens of languages, are read by millions of people around the world.
+
+Another important figure is Rabia Balkhi, who lived in the tenth century and is often described as one of the first women to write poetry in the Persian language. The stories about her life, which mix history and legend, say that she wrote poems of love and courage. Her tomb in Balkh is still visited by many people, and schools and hospitals in Afghanistan have been named after her.
+
+In the twentieth century, Khalilullah Khalili, whose poems combine classical style with modern themes, became one of the best-known Afghan poets of his time.
+
+These poets lived in very different periods, but their words continue to connect people across languages, borders and generations. A verse that was written eight hundred years ago can still comfort someone today.`,
+  questions: [
+    { section: "Reading", q: "Where was Rumi born?", options: ["Konya", "The region of Balkh", "Herat", "Tehran"], answer: 1 },
+    { q: "What is the Masnavi?", options: ["A city", "A long poem by Rumi", "A school", "A type of music"], answer: 1 },
+    { q: "Why is Rabia Balkhi important?", options: ["She was a queen", "She is described as one of the first women poets in Persian", "She built Konya", "She translated Rumi"], answer: 1 },
+    { q: "What do Khalili's poems combine?", options: ["Science and math", "Classical style with modern themes", "English and Dari", "Music and painting"], answer: 1 },
+    { q: "What is the main idea of the last paragraph?", options: ["Old poems are not useful today", "Poetry connects people across time and borders", "Only scholars read poetry", "Poets should write modern poems"], answer: 1 },
+    { section: "Grammar", q: "The woman ___ lives next door is a teacher.", options: ["which", "who", "where", "whose"], answer: 1 },
+    { q: "Herat, ___ is a very old city, has a famous mosque.", options: ["that", "which", "who", "where"], answer: 1 },
+    { q: "This is the village ___ my father was born.", options: ["which", "who", "where", "whose"], answer: 2 },
+    { q: "He is the student ___ essay won the prize.", options: ["who", "whose", "which", "that's"], answer: 1 },
+    { q: "Which sentence is correct?", options: ["Kabul, that is the capital, is large.", "Kabul, which is the capital, is large.", "Kabul which is the capital, is large.", "Kabul, who is the capital, is large."], answer: 1 }
+  ],
+  speaking: "Recite or describe a poem or saying you love. Who wrote it, and why is it special to you? Use relative clauses.",
+  writing: { prompt: "Write about a poet, writer or storyteller you admire. Use at least two defining and two non-defining relative clauses.", minWords: 120 }
+}
+);
+
+window.LESSONS.push(
+{
+  id: "b1-24", track: "english", group: "B1",
+  title: "The Mystery of the Empty Classroom", grammar: {
+    title: "Modals of deduction: must, might, could, can't",
+    explain: `Use these modals to guess about the present when you are not 100% sure:
+
+MUST = I'm almost sure it is true: "The lights are off. They must be at home." 
+MIGHT / MAY / COULD = it's possible: "She might be in the library."
+CAN'T = I'm almost sure it is NOT true: "He can't be hungry — he just ate."
+
+For the past: modal + have + past participle:
+"They must have left early." "She might have forgotten." "He can't have seen us."`,
+    examples: ["Someone is knocking. It must be the postman.", "I'm not sure where Ali is. He could be at the shop.", "The door is locked. They can't have gone far."],
+    fa: "must = حتماً (تقریباً یقین)؛ might/could = شاید؛ can't = محال است. برای گذشته: + have + اسم مفعول."
+  },
+  vocab: [
+    { w: "clue", fa: "سرنخ", ex: "The footprints were an important clue." },
+    { w: "conclusion", fa: "نتیجه‌گیری", ex: "Don't jump to conclusions." },
+    { w: "evidence", fa: "شاهد، مدرک", ex: "We need more evidence." },
+    { w: "suspect", fa: "مظنون بودن؛ گمان کردن", ex: "I suspect they went outside." },
+    { w: "puzzled", fa: "گیج، حیران", ex: "The teacher looked puzzled." },
+    { w: "explanation", fa: "توضیح", ex: "There was a simple explanation." }
+  ],
+  reading: `
+When Ms. Karimi opened the door of Classroom 4 at eight o'clock, she stopped in surprise. The room was completely empty. Normally, twenty-five students would be sitting at their desks, talking loudly and opening their books. Today, there was silence.
+
+She looked around carefully, like a detective. The students' bags were not there, so they couldn't have arrived and then left the room for a moment. On the board, someone had written the date in neat handwriting. "That must be Sima's writing," she thought, "she always writes like that." So at least one student had been in the room earlier that morning.
+
+On the teacher's desk, there was a small piece of paper with a drawing of a tree and an arrow. Ms. Karimi was puzzled. Was it a joke? She looked out of the window and noticed that the school garden, which was usually empty in the morning, had chairs in it. "They might be outside," she thought, "but why would they go there without me?"
+
+Then she remembered something: two weeks earlier, she had told the class that her birthday was in December. She checked the calendar. It was the fifth of December — her birthday!
+
+When she walked into the garden, twenty-five students jumped up and shouted "Happy birthday!" They had decorated the big tree with paper flowers and prepared tea and cake. "You must have planned this for days," she laughed. "We started last week," Sima admitted. "You can't have guessed, can you?" Ms. Karimi smiled. "Well, the clue on my desk helped a little."`,
+  questions: [
+    { section: "Reading", q: "Why was Ms. Karimi surprised?", options: ["The classroom was dirty", "The classroom was empty", "The students were sleeping", "The door was broken"], answer: 1 },
+    { q: "Why did she think Sima had been in the room?", options: ["Sima's bag was there", "The handwriting on the board looked like Sima's", "Sima called her", "Sima left her phone"], answer: 1 },
+    { q: "What clue was on the desk?", options: ["A letter", "A drawing of a tree and an arrow", "A key", "A cake"], answer: 1 },
+    { q: "Why had the students gone to the garden?", options: ["For a sports lesson", "To prepare a birthday surprise", "Because the room was cold", "To clean the garden"], answer: 1 },
+    { q: "When did the students start planning?", options: ["That morning", "Last week", "Last year", "Two months ago"], answer: 1 },
+    { section: "Grammar", q: "She's wearing a coat and boots. It ___ be cold outside.", options: ["can't", "must", "mustn't", "doesn't"], answer: 1 },
+    { q: "I'm not sure where my keys are. They ___ be in the car.", options: ["must", "might", "can't", "are"], answer: 1 },
+    { q: "He ___ be the thief — he was with me all evening.", options: ["must", "might", "can't", "could"], answer: 2 },
+    { q: "The ground is wet. It ___ rained last night.", options: ["must have", "must", "can't have", "might"], answer: 0 },
+    { q: "She didn't answer the phone. She ___ been asleep.", options: ["might have", "can't", "must", "has"], answer: 0 }
+  ],
+  speaking: "Look around your room. Make guesses about objects or people using must, might and can't (for example: \"This book must belong to my sister\").",
+  writing: { prompt: "Write a short mystery story with clues. Use must, might, can't and at least one modal + have for the past.", minWords: 120 }
+},
+{
+  id: "b1-25", track: "english", group: "B1",
+  title: "An Interview with a Young Engineer", grammar: {
+    title: "Reported speech: say, tell, ask",
+    explain: `When we report what someone said, the verb usually moves back one tense:
+"I work in solar energy." → She said (that) she worked in solar energy.
+"We are building a new system." → She said they were building a new system.
+"I will finish next year." → She said she would finish next year.
+"I have finished." → She said she had finished.
+
+SAY vs TELL: say something (to someone); tell someone something.
+"She said that..." / "She told me that..." (NOT "She said me")
+
+Questions: "Do you like your job?" → He asked if/whether she liked her job.
+"Where do you work?" → He asked where she worked. (no question order)`,
+    examples: ["He told me that he was tired.", "She said she would call later.", "They asked me what I wanted to study."],
+    fa: "نقل قول غیرمستقیم: فعل یک قدم به گذشته می‌رود. tell بعدش شخص می‌آید؛ say نه."
+  },
+  vocab: [
+    { w: "solar panel", fa: "پنل آفتابی (برق خورشیدی)", ex: "The school has solar panels on the roof." },
+    { w: "electricity", fa: "برق", ex: "Many villages need reliable electricity." },
+    { w: "install", fa: "نصب کردن", ex: "They installed the system in two days." },
+    { w: "reliable", fa: "قابل اعتماد، مطمئن", ex: "Solar power is reliable in sunny areas." },
+    { w: "challenge", fa: "چالش، مشکل", ex: "The biggest challenge was transport." },
+    { w: "maintain", fa: "نگهداری کردن", ex: "Villagers learned to maintain the panels." }
+  ],
+  reading: `
+Last month, a local radio station interviewed Shukria, a 26-year-old electrical engineer who designs small solar power systems for rural schools and clinics. Here is a report of the interview.
+
+The interviewer first asked Shukria why she had chosen engineering. She said that she had always loved taking things apart as a child, and that her father had encouraged her to understand how machines worked. She told the listeners that many people had been surprised when she chose engineering, but that she had never regretted it.
+
+The interviewer then asked what her team was working on. Shukria explained that they were installing solar panels on the roofs of schools in villages that had no reliable electricity. She said that with electricity, students could use computers and lights, and clinics could keep medicines cold.
+
+When the interviewer asked about the biggest challenges, Shukria said that transporting equipment on mountain roads was very difficult, especially in winter. She added that training local people to maintain the systems was just as important as installing them. "A machine that nobody can repair is only a temporary solution," she said.
+
+Finally, the interviewer asked what advice she would give to young people. Shukria told them not to be afraid of mathematics and to practice problem-solving every day. She said she hoped that more girls would become engineers in the future, and that she would be happy to help anyone who wanted to learn.`,
+  questions: [
+    { section: "Reading", q: "What does Shukria design?", options: ["Bridges", "Small solar power systems for schools and clinics", "Mobile phones", "Cars"], answer: 1 },
+    { q: "Why did she choose engineering?", options: ["She wanted a high salary", "She loved taking things apart as a child", "Her school forced her", "She failed other subjects"], answer: 1 },
+    { q: "How does electricity help clinics, according to her?", options: ["They can keep medicines cold", "They can close earlier", "They need fewer doctors", "They can play music"], answer: 0 },
+    { q: "Why is training local people important?", options: ["It is cheaper than panels", "So the systems can be repaired and maintained", "Because engineers are lazy", "It is required by law"], answer: 1 },
+    { q: "What advice did she give young people?", options: ["Avoid mathematics", "Don't be afraid of math and practice problem-solving", "Study only languages", "Leave the country"], answer: 1 },
+    { section: "Grammar", q: "\"I am busy.\" → He said he ___ busy.", options: ["is", "was", "has been", "be"], answer: 1 },
+    { q: "She ___ me that she would be late.", options: ["said", "told", "say", "asked"], answer: 1 },
+    { q: "\"We will win.\" → They said they ___ win.", options: ["will", "would", "won", "are"], answer: 1 },
+    { q: "\"Do you speak English?\" → She asked me ___ English.", options: ["do I speak", "if I spoke", "that I speak", "did I speak"], answer: 1 },
+    { q: "\"Where does he live?\" → I asked ___.", options: ["where does he live", "where he lived", "where did he live", "where lives he"], answer: 1 }
+  ],
+  speaking: "Report a conversation you had with a family member yesterday. What did they say, tell you and ask you?",
+  writing: { prompt: "Interview a family member about their work or childhood, then write a report of the interview using reported speech (said, told, asked).", minWords: 120 }
+},
+{
+  id: "b1-26", track: "english", group: "B1",
+  title: "The Story of Tea", grammar: {
+    title: "Articles: a, an, the, no article",
+    explain: `A / AN — one thing, mentioned for the first time, or a job: "I drank a cup of tea." "She is an engineer." (an before a vowel SOUND: an hour, a university)
+
+THE — something specific or already mentioned, or there is only one: "The tea was hot." "the sun", "the Silk Road", "the best tea".
+
+NO ARTICLE — general plural or uncountable nouns: "Tea is popular." "People drink tea everywhere."
+Also no article with most countries, cities and meals: "in Afghanistan", "after lunch".
+But: the United States, the United Kingdom, the Netherlands.`,
+    examples: ["I bought a kettle. The kettle is green.", "Green tea is healthy.", "The tea that my grandmother makes is the best."],
+    fa: "a/an برای یکی و بار اول؛ the برای چیز مشخص؛ برای حرف کلی دربارهٔ جمع یا غیرقابل شمارش، حرف تعریف نمی‌آید."
+  },
+  vocab: [
+    { w: "leaf (leaves)", fa: "برگ", ex: "Tea is made from the leaves of a plant." },
+    { w: "kettle", fa: "چاینک", ex: "Put the kettle on the stove." },
+    { w: "hospitality", fa: "مهمان‌نوازی", ex: "Offering tea is a sign of hospitality." },
+    { w: "trade", fa: "تجارت", ex: "Tea was an important part of trade." },
+    { w: "tradition", fa: "رسم، سنت", ex: "Drinking tea after meals is a tradition." },
+    { w: "brew", fa: "دم کردن", ex: "Let the tea brew for a few minutes." }
+  ],
+  reading: `
+In Afghanistan, when a guest arrives, the first thing they usually receive is a cup of tea. Green tea or black tea, often with sugar, cardamom or sweets on the side, is a symbol of hospitality. But where does tea come from, and how did it become so important?
+
+All true tea comes from the leaves of one plant, Camellia sinensis, which grows in warm, wet climates. The plant is native to the region of southern China and its neighbors, and people in China have drunk tea for well over a thousand years. At first, it was used as a medicine; later, it became an everyday drink and an important part of art and culture.
+
+Tea traveled along trade routes. Merchants carried bricks of pressed tea across Central Asia, where it became popular among people who lived far from the plantations. Much later, European traders brought tea to Europe, where it became fashionable, especially in Britain. In the nineteenth century, the British started large tea plantations in India and Sri Lanka, which became some of the biggest tea producers in the world.
+
+Different cultures prepare tea in different ways. In Afghanistan, tea is usually brewed in a kettle and served in small glasses or cups throughout the day. In Britain, many people add milk. In Morocco, green tea is mixed with fresh mint. In Tibet, it is sometimes mixed with butter and salt.
+
+Wherever it is served, tea brings people together. As an Afghan saying suggests, a conversation without tea is like a meal without salt.`,
+  questions: [
+    { section: "Reading", q: "What does offering tea to a guest show in Afghanistan?", options: ["Wealth", "Hospitality", "Hurry", "Disagreement"], answer: 1 },
+    { q: "What plant does true tea come from?", options: ["Mint", "Camellia sinensis", "Cardamom", "Coffee"], answer: 1 },
+    { q: "How was tea first used in China?", options: ["As a medicine", "As money", "As a dye", "As fuel"], answer: 0 },
+    { q: "How was tea carried across Central Asia?", options: ["In glass bottles", "As bricks of pressed tea", "In ships", "As seeds only"], answer: 1 },
+    { q: "How is tea often served in Morocco?", options: ["With milk", "With butter and salt", "With fresh mint", "With lemon only"], answer: 2 },
+    { section: "Grammar", q: "She is ___ honest person.", options: ["a", "an", "the", "—"], answer: 1 },
+    { q: "I saw a cat. ___ cat was black.", options: ["A", "An", "The", "—"], answer: 2 },
+    { q: "___ water is necessary for life.", options: ["A", "An", "The", "— (no article)"], answer: 3 },
+    { q: "He lives in ___ United States.", options: ["a", "an", "the", "—"], answer: 2 },
+    { q: "This is ___ best tea I have ever had.", options: ["a", "an", "the", "—"], answer: 2 }
+  ],
+  speaking: "Describe how tea or another drink is prepared and served in your home. Pay attention to a, an and the.",
+  writing: { prompt: "Write about a food or drink that is important in your culture: its history, how it is prepared and when people enjoy it. Check every article (a, an, the).", minWords: 120 }
+},
+{
+  id: "b1-27", track: "english", group: "B1",
+  title: "Starting a Small Business", grammar: {
+    title: "Common phrasal verbs",
+    explain: `A PHRASAL VERB = verb + small word (up, out, on, off, down...). The meaning is often different from the separate words.
+
+set up = start (a business)
+find out = discover information
+look for = try to find
+give up = stop trying
+come up with = think of (an idea)
+run out of = have no more of something
+take off = become successful quickly
+carry on = continue
+work out = solve / calculate
+turn down = refuse
+
+Some can be separated: "set up a shop" / "set a shop up" / "set it up" (with a pronoun, put it in the middle).`,
+    examples: ["She set up an online shop last year.", "We ran out of money in the first month.", "Don't give up — carry on trying!"],
+    fa: "فعل‌های دوکلمه‌ای (phrasal verbs) معنای خاص دارند و باید مثل لغت نو یاد گرفته شوند."
+  },
+  vocab: [
+    { w: "customer", fa: "مشتری", ex: "Happy customers come back." },
+    { w: "budget", fa: "بودجه", ex: "Plan a small budget first." },
+    { w: "loan", fa: "قرض", ex: "She didn't take a loan." },
+    { w: "advertise", fa: "اعلان کردن، تبلیغ کردن", ex: "They advertise on social media." },
+    { w: "income", fa: "درآمد", ex: "The shop gives a small income." },
+    { w: "risk", fa: "خطر، ریسک", ex: "Every business has some risk." }
+  ],
+  reading: `
+Two years ago, Mursal was looking for a way to earn money from home. She had always been good at embroidery, so she came up with an idea: she would make embroidered scarves and pillow covers and sell them online.
+
+First, she had to find out whether people would actually buy them. She made ten items and showed them to relatives and neighbors. To her surprise, eight were sold in one week. Encouraged, she decided to set up a small online shop using a free social media page.
+
+The beginning was not easy. In the first month, she ran out of thread twice because she hadn't planned her budget carefully. Some customers wanted special colors, and she didn't know how to price her work. At one point, she almost gave up. "I thought maybe business was not for me," she says.
+
+Instead, she worked out a simple system. She wrote down the cost of every material and the hours each item took, and she added a fair profit. She took good photos in daylight and wrote clear descriptions. She also asked happy customers to share her page with their friends.
+
+Slowly, the business took off. Orders started coming from other provinces and even from Afghans living abroad. Mursal now works with three other women from her neighborhood, who also earn an income from their skills. She has turned down a few large orders because she wants to keep the quality high.
+
+"My advice is simple," she says. "Start small, learn from your mistakes, and carry on even when it's difficult."`,
+  questions: [
+    { section: "Reading", q: "What does Mursal make and sell?", options: ["Bread", "Embroidered scarves and pillow covers", "Jewelry", "Computers"], answer: 1 },
+    { q: "How did she test her idea first?", options: ["She took a loan", "She showed ten items to relatives and neighbors", "She opened a big shop", "She asked a bank"], answer: 1 },
+    { q: "What problem did she have in the first month?", options: ["No customers at all", "She ran out of thread because of poor budgeting", "Her page was deleted", "She was sick"], answer: 1 },
+    { q: "How did she decide her prices?", options: ["She copied other shops", "She calculated material costs, hours and a fair profit", "Customers chose the price", "She guessed"], answer: 1 },
+    { q: "Why has she turned down some large orders?", options: ["She is lazy", "She wants to keep the quality high", "She doesn't need money", "The customers were rude"], answer: 1 },
+    { section: "Grammar", q: "We need to ___ who broke the window.", options: ["find out", "give up", "turn down", "take off"], answer: 0 },
+    { q: "I'm tired, but I won't ___. I'll finish this.", options: ["set up", "give up", "come up", "look for"], answer: 1 },
+    { q: "Our car ___ petrol in the middle of the road.", options: ["ran out of", "came up with", "found out", "took off"], answer: 0 },
+    { q: "She ___ a great idea for the school project.", options: ["turned down", "came up with", "ran out", "carried on"], answer: 1 },
+    { q: "He offered me the job, but I ___ it ___ because the salary was too low.", options: ["turned / down", "set / up", "looked / for", "found / out"], answer: 0 }
+  ],
+  speaking: "Describe a small business idea you have. How would you set it up, find out what customers want, and keep going when it's difficult? Use phrasal verbs.",
+  writing: { prompt: "Write a plan for a small business you could start. Use at least six phrasal verbs from the lesson.", minWords: 120 }
+},
+{
+  id: "b1-28", track: "english", group: "B1",
+  title: "Bored or Boring? Feelings and Opinions", grammar: {
+    title: "-ed and -ing adjectives; adjectives vs. adverbs",
+    explain: `-ED adjectives describe how a PERSON feels: bored, interested, tired, excited, surprised, confused.
+-ING adjectives describe the THING (or person) that causes the feeling: boring, interesting, tiring, exciting, surprising, confusing.
+"The lesson was boring, so I was bored."
+
+ADJECTIVES describe nouns: "a careful driver", "She is quick."
+ADVERBS describe verbs (how?): "He drives carefully." "She runs quickly." (usually adjective + -ly)
+Irregular: good → well, fast → fast, hard → hard. "She speaks English well." (NOT good)`,
+    examples: ["I was confused because the instructions were confusing.", "He works hard and speaks politely.", "The news was surprising; everyone was surprised."],
+    fa: "-ed برای حس آدم؛ -ing برای چیزی که آن حس را می‌آورد. صفت برای اسم، قید (معمولاً ly-) برای فعل."
+  },
+  vocab: [
+    { w: "attitude", fa: "طرز فکر، نگرش", ex: "A positive attitude helps you learn." },
+    { w: "curious", fa: "کنجکاو", ex: "Curious people ask many questions." },
+    { w: "motivated", fa: "باانگیزه", ex: "She feels motivated in the morning." },
+    { w: "frustrating", fa: "آزاردهنده، ناامیدکننده", ex: "Slow internet is frustrating." },
+    { w: "routine", fa: "روال روزانه", ex: "A boring routine can be changed." },
+    { w: "perspective", fa: "دیدگاه", ex: "Try to see it from a new perspective." }
+  ],
+  reading: `
+Have you ever had a day when everything felt boring? You wake up, do the same tasks, and feel tired and bored by the afternoon. Interestingly, psychologists say that boredom is not always caused by the activity itself, but often by our attitude toward it.
+
+Consider two students, Hamid and Zahra, who have the same history lesson. Hamid sits quietly and waits for the lesson to end. He thinks history is boring, so he is bored, and the time passes very slowly. Zahra, on the other hand, is curious. She asks herself questions: "Why did this happen? What would I have done?" She finds the lesson surprisingly interesting, and she leaves the class feeling excited.
+
+Of course, some tasks really are tiring or repetitive. But even then, small changes can help. Researchers suggest setting a small challenge, such as trying to finish a task more quickly or more carefully than yesterday. Others recommend connecting the task to a bigger goal: "I'm practicing English because I want to study at university."
+
+Boredom can also be useful. When we are bored, our minds sometimes wander, and that is when creative ideas appear. Some inventors and writers say their best ideas came on long, uneventful afternoons.
+
+The next time you feel bored, ask yourself: is the activity really boring, or am I looking at it from a boring perspective? Changing your attitude might turn a frustrating day into an interesting one.`,
+  questions: [
+    { section: "Reading", q: "According to psychologists, what often causes boredom?", options: ["Only the activity", "Our attitude toward the activity", "The weather", "Too much sleep"], answer: 1 },
+    { q: "How is Zahra different from Hamid?", options: ["She sleeps in class", "She is curious and asks herself questions", "She skips the lesson", "She dislikes history"], answer: 1 },
+    { q: "Which strategy do researchers suggest?", options: ["Stop doing the task", "Set a small challenge", "Complain to the teacher", "Do it at night"], answer: 1 },
+    { q: "How can boredom be useful?", options: ["It helps you sleep", "Creative ideas may appear when the mind wanders", "It makes you stronger", "It saves money"], answer: 1 },
+    { q: "What is the main message?", options: ["Avoid all boring tasks", "Changing your attitude can make things more interesting", "History is always boring", "Boredom is dangerous"], answer: 1 },
+    { section: "Grammar", q: "The film was very long and ___.", options: ["bored", "boring", "boringly", "bore"], answer: 1 },
+    { q: "I was ___ by the news.", options: ["surprising", "surprised", "surprise", "surprisingly"], answer: 1 },
+    { q: "Please drive ___. The road is dangerous.", options: ["careful", "carefully", "care", "caring"], answer: 1 },
+    { q: "She speaks English very ___.", options: ["good", "well", "goodly", "better"], answer: 1 },
+    { q: "These instructions are ___; I don't understand them.", options: ["confused", "confusing", "confuse", "confusedly"], answer: 1 }
+  ],
+  speaking: "Describe a boring day and an exciting day you have had. Use -ed and -ing adjectives and some adverbs.",
+  writing: { prompt: "Write about an activity you find boring and explain how you could make it more interesting. Use at least four -ed/-ing adjectives and four adverbs.", minWords: 120 }
+},
+{
+  id: "b1-29", track: "english", group: "B1",
+  title: "At the Job Interview", grammar: {
+    title: "Question tags and indirect questions",
+    explain: `QUESTION TAGS check information. Positive sentence → negative tag; negative sentence → positive tag:
+"You are a student, aren't you?" "She doesn't drive, does she?" "They have finished, haven't they?" "You worked here before, didn't you?"
+Special: "I am late, aren't I?"
+
+INDIRECT QUESTIONS are more polite. After the opening phrase, use normal sentence order (no do/does/did):
+"Where is the office?" → "Could you tell me where the office is?"
+"When does the interview start?" → "Do you know when the interview starts?"
+Yes/no questions use if/whether: "Can you tell me if the job is full-time?"`,
+    examples: ["You speak English, don't you?", "Could you tell me what the salary is?", "I wonder whether they will call me back."],
+    fa: "سؤال دنباله‌دار برای تأیید؛ سؤال غیرمستقیم برای ادب: بعد از Could you tell me… ترتیب جمله‌ی عادی."
+  },
+  vocab: [
+    { w: "applicant", fa: "متقاضی", ex: "Ten applicants came for the job." },
+    { w: "experience", fa: "تجربه", ex: "Do you have any work experience?" },
+    { w: "strength", fa: "نقطه‌ی قوت", ex: "My biggest strength is organization." },
+    { w: "weakness", fa: "نقطه‌ی ضعف", ex: "Talk about a weakness and how you improve it." },
+    { w: "responsible", fa: "مسئول، با احساس مسئولیت", ex: "She is responsible and hardworking." },
+    { w: "confident", fa: "با اعتماد به نفس", ex: "Speak in a calm, confident way." }
+  ],
+  reading: `
+Nilofar had applied for a job as an assistant at a small NGO office, and she was invited to an interview on Monday morning. She prepared carefully: she read about the organization, practiced answers with her sister, and chose simple, clean clothes.
+
+When she arrived, the receptionist smiled. "You're Nilofar, aren't you? Please take a seat. Mr. Haidari will see you in five minutes." Nilofar took a deep breath and reminded herself to speak slowly and clearly.
+
+The interview began with easy questions. "You studied business administration, didn't you?" Mr. Haidari asked. "Yes, I did," she answered. Then he asked her to describe her experience. Nilofar explained that she had volunteered at a children's library for a year, where she had organized books and kept records.
+
+Next came a harder question: "What is your biggest weakness?" Nilofar had prepared for this. "Sometimes I spend too much time making things perfect," she said, "so I've learned to set time limits for each task."
+
+At the end, Mr. Haidari asked if she had any questions. Nilofar asked politely: "Could you tell me what a typical day in this job looks like? And do you know when you will make a decision?" Mr. Haidari looked pleased. "Good questions," he said. "Most applicants don't ask anything."
+
+Three days later, the phone rang. She had got the job. Her preparation, polite questions and calm attitude had made a strong impression.`,
+  questions: [
+    { section: "Reading", q: "What job did Nilofar apply for?", options: ["Teacher", "Assistant at an NGO office", "Doctor", "Shopkeeper"], answer: 1 },
+    { q: "How did she prepare?", options: ["She didn't prepare", "She researched the organization and practiced answers", "She asked a friend to go instead", "She bought expensive clothes"], answer: 1 },
+    { q: "What experience did she describe?", options: ["Working in a bank", "Volunteering at a children's library", "Teaching math", "Running a shop"], answer: 1 },
+    { q: "How did she answer the question about her weakness?", options: ["She said she had no weaknesses", "She named a weakness and explained how she improves it", "She refused to answer", "She changed the subject"], answer: 1 },
+    { q: "Why was Mr. Haidari pleased at the end?", options: ["She asked good questions", "She arrived early", "She brought a gift", "She spoke very fast"], answer: 0 },
+    { section: "Grammar", q: "You are from Kabul, ___?", options: ["are you", "aren't you", "don't you", "isn't it"], answer: 1 },
+    { q: "She didn't call, ___?", options: ["didn't she", "did she", "does she", "was she"], answer: 1 },
+    { q: "They have finished, ___?", options: ["haven't they", "have they", "didn't they", "don't they"], answer: 0 },
+    { q: "Could you tell me where ___?", options: ["is the bank", "the bank is", "does the bank", "is bank"], answer: 1 },
+    { q: "Do you know ___ the meeting starts?", options: ["when", "when does", "when do", "when is"], answer: 0 }
+  ],
+  speaking: "Practice a job interview: introduce yourself, describe one strength and one weakness, and ask two polite indirect questions.",
+  writing: { prompt: "Write a dialogue of a job interview for a job you would like. Include at least three question tags and three indirect questions.", minWords: 120 }
+},
+{
+  id: "b1-30", track: "english", group: "B1",
+  title: "Water in the City", grammar: {
+    title: "Linking words: although, however, despite, because of, so, therefore",
+    explain: `CONTRAST:
+• although / even though + clause: "Although the city is growing, water is limited."
+• however (new sentence, with a comma): "The city is growing. However, water is limited."
+• despite / in spite of + noun or -ing: "Despite the drought, the trees survived." "Despite having little water, ..."
+
+REASON: because + clause ("because it didn't rain"); because of + noun ("because of the drought").
+RESULT: so + clause ("It didn't rain, so the wells dried up."); therefore (more formal, often after a period or semicolon).`,
+    examples: ["Although she was tired, she finished her homework.", "Despite the cold, we went outside.", "The road was closed because of the snow; therefore, we stayed home."],
+    fa: "although + جمله؛ despite + اسم یا ing؛ however در جمله‌ی نو. because + جمله؛ because of + اسم."
+  },
+  vocab: [
+    { w: "groundwater", fa: "آب زیرزمینی", ex: "Many wells use groundwater." },
+    { w: "well", fa: "چاه", ex: "The family dug a deeper well." },
+    { w: "population", fa: "نفوس، جمعیت", ex: "The population of the city has grown." },
+    { w: "shortage", fa: "کمبود", ex: "There is a shortage of clean water." },
+    { w: "conserve", fa: "صرفه‌جویی کردن، حفظ کردن", ex: "We must conserve water at home." },
+    { w: "waste", fa: "اسراف کردن؛ ضایعات", ex: "Don't waste water when washing." }
+  ],
+  reading: `
+Water is essential for life, yet many large cities in dry regions face serious water problems. Kabul is one example. Although the city is surrounded by mountains that receive snow in winter, much of its drinking water comes from groundwater, which is pumped from wells.
+
+Over the past few decades, the city's population has grown very quickly. As a result, more and more wells have been dug, and more water has been pumped from under the ground. However, groundwater refills slowly, mainly from rain, snow and rivers. Reports by researchers and aid organizations have warned that the water level under parts of the city has been falling, so some families have had to dig deeper wells or buy water from tankers.
+
+Despite these problems, there are reasons for hope. Water experts suggest several solutions. Cities can collect rainwater from roofs and store it. Leaking pipes can be repaired, because a lot of water is lost before it reaches homes. Parks and green areas can be designed so that rainwater soaks into the ground instead of running away.
+
+Individuals can help too. Turning off the tap while washing dishes, fixing leaks quickly and reusing water from washing vegetables for plants may seem like small actions. However, when millions of people do them, the savings are large.
+
+Therefore, protecting water is not only the job of governments or engineers. It is a shared responsibility. Even though one family cannot solve the problem alone, every drop that is saved makes a difference.`,
+  questions: [
+    { section: "Reading", q: "Where does much of Kabul's drinking water come from?", options: ["The sea", "Groundwater pumped from wells", "Bottled water only", "Rain tanks only"], answer: 1 },
+    { q: "Why has more water been pumped?", options: ["The population has grown quickly", "It rains more", "Wells are cheaper", "Farmers left the city"], answer: 0 },
+    { q: "What have some families had to do?", options: ["Move to the mountains", "Dig deeper wells or buy water from tankers", "Stop using water", "Build rivers"], answer: 1 },
+    { q: "Which is a solution mentioned for cities?", options: ["Building more roads", "Repairing leaking pipes", "Cutting trees", "Pumping more groundwater"], answer: 1 },
+    { q: "What is the main message of the last paragraph?", options: ["Only the government can help", "Protecting water is a shared responsibility", "The problem cannot be solved", "Engineers waste water"], answer: 1 },
+    { section: "Grammar", q: "___ it was raining, we went for a walk.", options: ["Despite", "Although", "However", "Because of"], answer: 1 },
+    { q: "___ the rain, we went for a walk.", options: ["Although", "Even though", "Despite", "So"], answer: 2 },
+    { q: "The shop was closed ___ the holiday.", options: ["because", "because of", "although", "so"], answer: 1 },
+    { q: "It was very cold, ___ we stayed inside.", options: ["so", "because", "although", "despite"], answer: 0 },
+    { q: "The plan was good. ___, it was too expensive.", options: ["Because", "However", "Despite", "So that"], answer: 1 }
+  ],
+  speaking: "Talk about a problem in your city or village and possible solutions. Use although, however, despite, because of and so.",
+  writing: { prompt: "Write an opinion paragraph about how families can save water. Use at least five different linking words from the lesson.", minWords: 130 }
+}
+);
+
+// ===== Batch 5: GED RLA 04–10 and Math 04–10 =====
+window.LESSONS.push(
+{
+  id: "ged-rla-04", track: "ged", group: "RLA",
+  title: "RLA 4: Author's Purpose and Point of View",
+  intro: "GED questions often ask WHY an author wrote a text and what the author believes. Look for opinion words, examples the author chooses, and the tone.",
+  vocab: [
+    { w: "purpose", fa: "هدف", ex: "The author's purpose is to persuade." },
+    { w: "point of view", fa: "دیدگاه", ex: "The author's point of view is clear." },
+    { w: "persuade", fa: "قانع کردن", ex: "Advertisements try to persuade us." },
+    { w: "inform", fa: "آگاه کردن", ex: "News articles mainly inform." },
+    { w: "bias", fa: "جانبداری، تعصب", ex: "Check the text for bias." }
+  ],
+  reading: `
+THE FOUR MAIN PURPOSES
+• To inform — give facts (news reports, textbooks).
+• To persuade — convince the reader (opinion articles, ads, speeches).
+• To entertain — tell a story (novels, jokes).
+• To explain/instruct — show how to do something (manuals, recipes).
+
+FINDING THE POINT OF VIEW
+Look for opinion words (should, must, best, unfortunately), the evidence the author chooses, and what the author leaves out.
+
+PRACTICE PASSAGE
+Every city should invest in public libraries. Some leaders argue that libraries are outdated because people can find information online. Unfortunately, this argument ignores millions of residents who do not have reliable internet at home. Libraries provide free computers, quiet study spaces, and trained staff who help people search for jobs. A modest investment in libraries pays off in a better-educated, more employable community. City councils must stop treating libraries as a luxury and start treating them as essential infrastructure.`,
+  questions: [
+    { q: "What is the author's main purpose?", options: ["To entertain", "To persuade readers that cities should invest in libraries", "To explain how to use a library", "To tell the history of libraries"], answer: 1, explain: "The author uses 'should' and 'must' and argues for one side." },
+    { q: "Which word shows the author's opinion most clearly?", options: ["residents", "Unfortunately", "computers", "community"], answer: 1, explain: "'Unfortunately' expresses the author's judgment." },
+    { q: "How does the author respond to the opposing view?", options: ["Agrees with it completely", "Says it ignores people without reliable internet", "Ignores it", "Says libraries should close"], answer: 1 },
+    { q: "Which evidence does the author use?", options: ["Personal stories only", "Services libraries provide, such as free computers and job help", "Statistics about crime", "A famous quote"], answer: 1 },
+    { q: "Which phrase shows the author's point of view about libraries?", options: ["outdated", "a luxury", "essential infrastructure", "online"], answer: 2, explain: "The author believes libraries are essential." },
+    { q: "Which type of text most likely has the purpose to INFORM?", options: ["A political speech", "A newspaper report about a flood", "A funny short story", "An advertisement"], answer: 1 }
+  ],
+  writing: { prompt: "Write a short paragraph that PERSUADES your city to build a park. Use one opinion word, one piece of evidence and one response to an opposing view.", promptFa: "", minWords: 80 }
+},
+{
+  id: "ged-rla-05", track: "ged", group: "RLA",
+  title: "RLA 5: Comparing Two Texts",
+  intro: "The GED often gives two passages on the same topic. You must compare their claims, evidence and tone.",
+  vocab: [
+    { w: "compare", fa: "مقایسه کردن", ex: "Compare the two passages." },
+    { w: "contrast", fa: "تفاوت گذاشتن، مقایسه‌ی تفاوت‌ها", ex: "Contrast their opinions." },
+    { w: "claim", fa: "ادعا", ex: "Each passage makes a claim." },
+    { w: "tone", fa: "لحن", ex: "The tone of the second text is angry." },
+    { w: "similar", fa: "مشابه", ex: "Both authors use similar evidence." }
+  ],
+  reading: `
+PASSAGE A — "Four-Day School Weeks Help Students"
+Several rural school districts have moved to a four-day week. Supporters report that attendance improved and that teachers were less likely to quit. Families say the extra day allows time for medical appointments and part-time jobs. A study of one state found that student test scores stayed about the same, while the district saved money on transportation and heating.
+
+PASSAGE B — "Four-Day Weeks Leave Children Behind"
+A four-day week may save money, but who pays the price? Working parents must find and pay for childcare on the fifth day. Children from low-income families often depend on school meals, and a missing school day can mean a missing meal. Some research suggests that, over several years, achievement in certain subjects can fall slightly. Schools exist to serve children first, not budgets.
+
+TIP: For each passage ask — What is the claim? What evidence is used? What is the tone? What does one passage mention that the other ignores?`,
+  questions: [
+    { q: "What is the main claim of Passage A?", options: ["Four-day weeks harm students", "Four-day weeks bring benefits without hurting scores", "Schools should close", "Teachers should work more"], answer: 1 },
+    { q: "Which concern appears in Passage B but NOT in Passage A?", options: ["Saving money", "Childcare costs for working parents and missing school meals", "Teacher retention", "Transportation"], answer: 1 },
+    { q: "Both passages discuss:", options: ["Sports programs", "The financial side of four-day weeks", "School uniforms", "Homework rules"], answer: 1 },
+    { q: "How is the tone of Passage B different from Passage A?", options: ["B is more neutral", "B is more emotional and critical", "B is humorous", "There is no difference"], answer: 1, explain: "B uses a rhetorical question and 'who pays the price?'" },
+    { q: "Which statement would the author of Passage B most likely agree with?", options: ["Budgets are more important than children", "School decisions should put children's needs first", "Four-day weeks are always good", "Parents don't need help"], answer: 1 },
+    { q: "Which evidence in Passage A is the most specific?", options: ["Families like it", "A state study found scores stayed about the same", "It is popular", "Teachers are happy"], answer: 1 }
+  ],
+  writing: { prompt: "Write a paragraph comparing the two passages: explain one similarity, one difference, and which argument is better supported.", promptFa: "", minWords: 100 }
+},
+{
+  id: "ged-rla-06", track: "ged", group: "RLA",
+  title: "RLA 6: Making Inferences from Evidence",
+  intro: "An inference is a logical conclusion based on clues in the text. On the GED, the correct inference is always supported by details in the passage.",
+  vocab: [
+    { w: "infer", fa: "استنباط کردن", ex: "We can infer that she was nervous." },
+    { w: "imply", fa: "تلویحاً گفتن", ex: "The author implies the plan failed." },
+    { w: "detail", fa: "جزئیات", ex: "Use details from the text." },
+    { w: "conclude", fa: "نتیجه گرفتن", ex: "What can you conclude?" },
+    { w: "support", fa: "تأیید کردن، پشتیبانی کردن", ex: "Which detail supports your answer?" }
+  ],
+  reading: `
+HOW TO INFER
+1. Read the question carefully.
+2. Find details in the text that relate to it.
+3. Choose the answer that the details SUPPORT — not one that is just possible or that you know from outside the text.
+
+PRACTICE PASSAGE
+Maria checked the clock for the third time in five minutes. Her coffee had gone cold beside the stack of papers she hadn't touched. When the phone finally rang, she grabbed it before the first ring had finished. "Yes, this is Maria," she said, her voice higher than usual. She listened for a long moment, then sat back in her chair and closed her eyes. A slow smile spread across her face. "Thank you," she whispered. "Thank you so much. I'll be there on Monday."
+
+Later that evening, she took the framed university diploma from the closet, where it had been for two years, and hung it on the wall of the living room.`,
+  questions: [
+    { q: "How was Maria feeling before the phone call?", options: ["Bored", "Anxious and impatient", "Angry", "Sleepy"], answer: 1, explain: "She checked the clock repeatedly and answered immediately." },
+    { q: "What can you infer about the phone call?", options: ["It was bad news", "She was offered something she wanted, probably a job", "It was a wrong number", "Her friend was sick"], answer: 1, explain: "She smiled, said thank you, and will 'be there on Monday'." },
+    { q: "Which detail BEST supports that she had been waiting for this call?", options: ["Her coffee was cold", "She grabbed the phone before the first ring finished", "She hung a diploma", "She said thank you"], answer: 1 },
+    { q: "What does hanging the diploma most likely suggest?", options: ["She is moving house", "She feels proud and that her education finally paid off", "She dislikes the closet", "She wants to sell it"], answer: 1 },
+    { q: "Why is \"Maria works in a hospital\" NOT a good inference?", options: ["It is impossible", "The passage gives no details that support it", "Maria hates hospitals", "It is stated directly"], answer: 1 },
+    { q: "How long had the diploma been in the closet?", options: ["Two days", "Two weeks", "Two years", "It is not stated"], answer: 2 }
+  ],
+  writing: { prompt: "Write 5–6 sentences describing a character who is nervous, WITHOUT using the word \"nervous\". Use actions and details so the reader can infer the feeling.", promptFa: "", minWords: 70 }
+},
+{
+  id: "ged-rla-07", track: "ged", group: "RLA",
+  title: "RLA 7: Fiction — Character, Conflict and Theme",
+  intro: "About a quarter of GED reading passages are fiction. Questions ask about characters, conflict, the setting and the theme (the message).",
+  vocab: [
+    { w: "character", fa: "شخصیت (داستان)", ex: "The main character is a farmer." },
+    { w: "conflict", fa: "کشمکش، مشکل اصلی داستان", ex: "The conflict is between father and son." },
+    { w: "setting", fa: "زمان و مکان داستان", ex: "The setting is a small village in winter." },
+    { w: "theme", fa: "پیام اصلی", ex: "The theme is the value of honesty." },
+    { w: "resolution", fa: "پایان و حل مشکل", ex: "In the resolution, they forgive each other." }
+  ],
+  reading: `
+PRACTICE PASSAGE
+The old man had repaired shoes in the same small shop for forty years. Every morning he unlocked the heavy wooden door, swept the floor, and arranged his tools in a perfect line. When the new shopping center opened across the street, with its bright lights and cheap shoes that nobody repaired, his customers began to disappear.
+
+His grandson, Omid, visited one afternoon. "Grandfather, people don't fix shoes anymore. They just buy new ones," he said. "You should close the shop and rest."
+
+The old man said nothing. He picked up a worn leather boot, studied it, and began to stitch the sole. Weeks later, Omid returned with a broken pair of expensive sneakers he had bought at the new center. "Nobody there can fix them," he admitted, embarrassed. "They said I should throw them away."
+
+The old man smiled and held out his hand. By evening the sneakers looked almost new. Omid watched him work in silence. The next Saturday, Omid arrived early, swept the floor, and asked his grandfather to teach him how to hold the needle.
+
+KEY TERMS: The CONFLICT is the main problem. The THEME is the lesson about life — it is usually not stated directly; you infer it from what changes.`,
+  questions: [
+    { q: "What is the main conflict in the story?", options: ["Omid and his grandfather fight about money", "The old shop is threatened by the new shopping center", "The shop catches fire", "Omid loses his shoes"], answer: 1 },
+    { q: "How does Omid change during the story?", options: ["He becomes angry", "He goes from doubting the shop to wanting to learn the craft", "He moves away", "He buys a new shop"], answer: 1 },
+    { q: "Why doesn't the old man answer Omid's suggestion?", options: ["He didn't hear", "He shows his answer through his work instead of words", "He is angry", "He agrees silently"], answer: 1 },
+    { q: "What is the best statement of the theme?", options: ["Shopping centers are bad", "Old skills and careful work still have value", "Young people are lazy", "Shoes are expensive"], answer: 1 },
+    { q: "What is the setting?", options: ["A school", "A small shoe-repair shop across from a new shopping center", "A farm", "A hospital"], answer: 1 },
+    { q: "What does Omid's arriving early on Saturday suggest?", options: ["He wants money", "He has come to respect and continue his grandfather's work", "He is bored", "He wants to close the shop"], answer: 1 }
+  ],
+  writing: { prompt: "Write a paragraph explaining the theme of the story and how the character Omid helps show it. Use two details from the text.", promptFa: "", minWords: 90 }
+},
+{
+  id: "ged-rla-08", track: "ged", group: "RLA",
+  title: "RLA 8: Word Meaning in Context and Tone",
+  intro: "The GED asks what a word or phrase means in a specific sentence, and how word choice creates tone. Use the words around it (context clues).",
+  vocab: [
+    { w: "context", fa: "زمینه، متن اطراف", ex: "Use the context to guess the word." },
+    { w: "connotation", fa: "معنای ضمنی (احساس کلمه)", ex: "\"Cheap\" has a negative connotation." },
+    { w: "figurative", fa: "مجازی", ex: "\"A sea of people\" is figurative language." },
+    { w: "literal", fa: "حقیقی، تحت‌اللفظی", ex: "The literal meaning is different." },
+    { w: "tone", fa: "لحن", ex: "The tone is hopeful." }
+  ],
+  reading: `
+CONTEXT CLUES
+• Definition: "Arid, or very dry, land covers much of the region."
+• Example: "Perennial plants, such as roses and tulips, return every year."
+• Contrast: "Unlike her gregarious brother, she was shy." → gregarious = sociable.
+
+CONNOTATION: words with similar meanings can feel different.
+thrifty (positive) vs. cheap (negative); confident (positive) vs. arrogant (negative); curious vs. nosy.
+
+FIGURATIVE LANGUAGE: "The classroom was a zoo" = very noisy and chaotic (not real animals).
+
+PRACTICE SENTENCES
+1. "The committee's decision was arbitrary; they offered no reasons and seemed to choose at random."
+2. "After the long drought, the first rain was a gift that the whole valley celebrated."
+3. "The manager's terse reply — just two words — made it clear he did not want to talk."
+4. "Instead of hoarding the supplies, the volunteers distributed them to every family."`,
+  questions: [
+    { q: "In sentence 1, \"arbitrary\" most nearly means:", options: ["careful", "based on chance, without reasons", "popular", "expensive"], answer: 1, explain: "Context: 'no reasons', 'at random'." },
+    { q: "In sentence 3, \"terse\" most nearly means:", options: ["very short and unfriendly", "loud", "polite", "long"], answer: 0, explain: "Context: 'just two words'." },
+    { q: "In sentence 4, \"hoarding\" means:", options: ["sharing", "keeping a lot for yourself", "selling", "losing"], answer: 1, explain: "Contrast with 'distributed them'." },
+    { q: "In sentence 2, the tone is best described as:", options: ["angry", "joyful and grateful", "bored", "fearful"], answer: 1 },
+    { q: "Which word has the most NEGATIVE connotation?", options: ["thrifty", "economical", "careful with money", "stingy"], answer: 3 },
+    { q: "\"Her words were a knife\" is an example of:", options: ["literal language", "figurative language", "a definition", "a question"], answer: 1 }
+  ],
+  writing: { prompt: "Write four sentences, each using a new word from this lesson with a context clue (definition, example or contrast) that helps a reader guess its meaning.", promptFa: "", minWords: 60 }
+},
+{
+  id: "ged-rla-09", track: "ged", group: "RLA",
+  title: "RLA 9: Planning and Writing the Extended Response",
+  intro: "On the GED you have 45 minutes to read two texts and write an argument analysis. A clear structure earns points even if your English is not perfect.",
+  vocab: [
+    { w: "thesis", fa: "ادعای اصلی مقاله", ex: "State your thesis in the introduction." },
+    { w: "outline", fa: "طرح کلی", ex: "Make a quick outline before writing." },
+    { w: "body paragraph", fa: "پاراگراف بدنه", ex: "Each body paragraph has one main idea." },
+    { w: "cite", fa: "نقل کردن (از متن)", ex: "Cite evidence from both passages." },
+    { w: "proofread", fa: "بازخوانی و اصلاح", ex: "Leave five minutes to proofread." }
+  ],
+  reading: `
+TIME PLAN (45 minutes)
+• 10 min — read both passages, underline claims and evidence.
+• 5 min — outline.
+• 25 min — write.
+• 5 min — proofread.
+
+FIVE-PARAGRAPH TEMPLATE
+1. INTRODUCTION: Name the topic and both positions. Thesis: "Passage A presents the stronger argument because it uses specific data and expert sources, while Passage B relies mainly on emotional appeals."
+2. BODY 1: First reason (e.g., quality of evidence). Quote or describe evidence from Passage A.
+3. BODY 2: Second reason (e.g., credibility of sources / logic).
+4. BODY 3: Weakness of the other passage (e.g., anecdotes, exaggeration, unsupported claims).
+5. CONCLUSION: Restate the thesis in new words and summarize the reasons.
+
+USEFUL PHRASES
+"The author supports this claim by..." "This evidence is convincing because..." "In contrast, Passage B..." "Although Passage B raises a valid concern, it..."
+
+IMPORTANT: The GED does not ask which side YOU agree with. It asks which argument is BETTER SUPPORTED.`,
+  questions: [
+    { q: "How long is the GED Extended Response task?", options: ["15 minutes", "30 minutes", "45 minutes", "90 minutes"], answer: 2 },
+    { q: "What does the GED Extended Response mainly ask you to evaluate?", options: ["Which side you personally agree with", "Which argument is better supported", "Grammar mistakes in the passages", "The authors' biographies"], answer: 1 },
+    { q: "Where should your thesis appear?", options: ["In the conclusion only", "In the introduction", "In the title", "It is not needed"], answer: 1 },
+    { q: "What is the best use of the last 5 minutes?", options: ["Start a new essay", "Proofread for errors", "Read the passages again", "Count words"], answer: 1 },
+    { q: "Which is a strong thesis?", options: ["Both passages are interesting.", "Passage A is stronger because it uses specific data and expert sources.", "I like Passage B.", "This essay is about two passages."], answer: 1 },
+    { q: "Which phrase is good for introducing evidence?", options: ["I think maybe...", "The author supports this claim by...", "Whatever...", "In my life..."], answer: 1 }
+  ],
+  writing: { prompt: "Use the template to write a full Extended Response about the four-day school week passages from RLA lesson 5. Which passage is better supported? (4–5 paragraphs)", promptFa: "", minWords: 280 }
+},
+{
+  id: "ged-rla-10", track: "ged", group: "RLA",
+  title: "RLA 10: Practice Test (Mixed Skills)",
+  intro: "This practice test mixes everything from RLA lessons 1–9. Try to finish in 25 minutes without looking back at the lessons.",
+  reading: `
+PASSAGE
+(1) Community gardens are appearing in vacant lots across many cities. (2) In these shared spaces, neighbors grow vegetables, herbs, and flowers together. (3) Supporters say the gardens provides fresh food in neighborhoods where grocery stores are scarce. (4) They also point to research suggesting that green spaces can reduce stress and strengthen relationships among neighbors.
+
+(5) Critics, however, worry about the cost of water and the risk of soil contamination on former industrial land. (6) Some property owners would rather sell the lots to developers, who can build housing that the city badly needs.
+
+(7) The debate reflects a larger question: what do cities value most? (8) A garden cannot solve every problem. (9) Yet for many residents, the sight of tomatoes growing where trash once piled up is a powerful sign that change is possible.`,
+  questions: [
+    { q: "Which sentence contains a subject–verb agreement error?", options: ["Sentence 2", "Sentence 3", "Sentence 4", "Sentence 6"], answer: 1, explain: "'the gardens provides' should be 'the gardens provide'." },
+    { q: "What is the main idea of the passage?", options: ["Gardens are dangerous", "Community gardens offer benefits but also raise concerns", "Cities should build only housing", "Tomatoes are easy to grow"], answer: 1 },
+    { q: "In sentence 3, \"scarce\" most nearly means:", options: ["expensive", "hard to find, rare", "very large", "dirty"], answer: 1 },
+    { q: "What is the author's purpose in paragraph 2?", options: ["To present the critics' concerns", "To entertain", "To give gardening instructions", "To praise developers"], answer: 0 },
+    { q: "Which word in sentence 5 signals contrast?", options: ["Critics", "however", "worry", "cost"], answer: 1 },
+    { q: "What can you infer about the author's attitude in the last paragraph?", options: ["Strongly against gardens", "Balanced but somewhat hopeful about gardens", "Completely neutral with no opinion", "Angry at residents"], answer: 1 },
+    { q: "Which detail supports the claim that gardens help neighbors' relationships?", options: ["Cost of water", "Research suggesting green spaces strengthen relationships", "Developers can build housing", "Soil contamination"], answer: 1 },
+    { q: "\"The sight of tomatoes growing where trash once piled up\" is an example of:", options: ["a statistic", "an image that creates a hopeful tone", "a definition", "a counterargument"], answer: 1 }
+  ],
+  writing: { prompt: "Write one paragraph: Should your city turn empty land into community gardens or housing? Use evidence from the passage and respond to the other side.", promptFa: "", minWords: 120 }
+},
+
+// ---------- GED MATH 04–10 ----------
+{
+  id: "ged-math-04", track: "ged", group: "Math",
+  title: "Math 4: Ratios, Rates and Proportions",
+  intro: "Ratios and proportions appear in many GED word problems: recipes, maps, speed and prices.",
+  vocab: [
+    { w: "ratio", fa: "نسبت", ex: "The ratio of boys to girls is 2:3." },
+    { w: "rate", fa: "میزان (مثل سرعت یا قیمت در واحد)", ex: "The rate is 60 km per hour." },
+    { w: "proportion", fa: "تناسب", ex: "Solve the proportion to find x." },
+    { w: "unit price", fa: "قیمت فی واحد", ex: "Compare unit prices to save money." },
+    { w: "scale", fa: "مقیاس", ex: "The map scale is 1 cm : 10 km." }
+  ],
+  reading: `
+RATIO: compares two quantities. 3 boys to 5 girls = 3:5 = 3/5.
+Parts of a total: if the ratio is 3:5, the total has 3 + 5 = 8 parts.
+
+RATE: a ratio with different units. Speed = distance ÷ time. Unit price = price ÷ quantity.
+
+PROPORTION: two equal ratios. Solve by cross-multiplying.
+x/4 = 6/8 → 8x = 24 → x = 3.
+
+EXAMPLE 1: A class has boys and girls in the ratio 2:3. There are 30 students. How many girls?
+Total parts = 5. One part = 30 ÷ 5 = 6. Girls = 3 × 6 = 18.
+
+EXAMPLE 2: 3 kg of rice cost 240 afghanis. How much do 5 kg cost?
+240 ÷ 3 = 80 per kg → 5 × 80 = 400 afghanis.
+
+EXAMPLE 3: Map scale 1 cm : 25 km. Two cities are 4 cm apart → 100 km.`,
+  questions: [
+    { q: "The ratio of boys to girls is 3:5. There are 40 students. How many are girls?", options: ["15", "24", "25", "30"], answer: 2, explain: "8 parts; 40 ÷ 8 = 5; girls = 5 × 5 = 25." },
+    { q: "A recipe uses 2 cups of rice for 4 people. How many cups for 10 people?", options: ["4", "5", "6", "8"], answer: 1, explain: "0.5 cup per person × 10 = 5." },
+    { q: "A car travels 180 km in 3 hours. What is its speed?", options: ["50 km/h", "60 km/h", "90 km/h", "540 km/h"], answer: 1 },
+    { q: "Which is the better deal? A: 3 kg for $12. B: 5 kg for $18.", options: ["A ($4/kg)", "B ($3.60/kg)", "They are equal", "Not enough information"], answer: 1 },
+    { q: "A map scale is 1 cm : 20 km. Two towns are 7.5 cm apart. Real distance?", options: ["27.5 km", "75 km", "150 km", "200 km"], answer: 2 },
+    { q: "Solve: x/8 = 15/24", options: ["x = 3", "x = 5", "x = 6", "x = 45"], answer: 1, explain: "24x = 120 → x = 5." }
+  ],
+  writing: { prompt: "Write and solve a real-life proportion problem (for example, cooking for more people or comparing prices at the bazaar). Show each step.", promptFa: "", minWords: 40 }
+},
+{
+  id: "ged-math-05", track: "ged", group: "Math",
+  title: "Math 5: Mean, Median, Mode and Range",
+  intro: "GED Math includes data questions. You must find and interpret mean, median, mode and range.",
+  vocab: [
+    { w: "mean (average)", fa: "اوسط، میانگین", ex: "The mean of 2, 4 and 6 is 4." },
+    { w: "median", fa: "میانه", ex: "The median is the middle number." },
+    { w: "mode", fa: "مُد (پرتکرارترین)", ex: "The mode is the most common value." },
+    { w: "range", fa: "دامنه (فرق بزرگ‌ترین و کوچک‌ترین)", ex: "The range is 10 − 2 = 8." },
+    { w: "data", fa: "داده‌ها", ex: "Organize the data in order." }
+  ],
+  reading: `
+DEFINITIONS
+• Mean = sum of values ÷ number of values.
+• Median = the middle value when the data is in order. If there are two middle values, take their mean.
+• Mode = the value that appears most often (there can be more than one, or none).
+• Range = largest − smallest.
+
+EXAMPLE: 4, 7, 7, 9, 13
+Mean = (4 + 7 + 7 + 9 + 13) ÷ 5 = 40 ÷ 5 = 8
+Median = 7 (middle of 5 values)
+Mode = 7
+Range = 13 − 4 = 9
+
+EVEN NUMBER OF VALUES: 3, 5, 8, 10 → median = (5 + 8) ÷ 2 = 6.5
+
+FINDING A MISSING VALUE: Your test scores are 80, 85 and 90. What do you need on the 4th test to have a mean of 85?
+Total needed = 85 × 4 = 340. Current total = 255. Needed = 340 − 255 = 85.
+
+OUTLIERS: one very large or very small value changes the mean much more than the median.`,
+  questions: [
+    { q: "Find the mean of 80, 90, 70 and 100.", options: ["80", "85", "90", "340"], answer: 1 },
+    { q: "Find the median of 12, 3, 9, 15, 6.", options: ["6", "9", "12", "45"], answer: 1, explain: "In order: 3, 6, 9, 12, 15 → middle is 9." },
+    { q: "Find the median of 3, 5, 8, 10.", options: ["5", "6.5", "8", "6"], answer: 1 },
+    { q: "What is the mode of 2, 4, 4, 6, 6, 6, 9?", options: ["4", "6", "9", "5.3"], answer: 1 },
+    { q: "Daily temperatures: 18, 22, 15, 25, 20. What is the range?", options: ["7", "10", "20", "25"], answer: 1 },
+    { q: "Scores: 70, 75, 80. What score is needed on a 4th test for a mean of 80?", options: ["80", "85", "90", "95"], answer: 3, explain: "80 × 4 = 320; 320 − 225 = 95." }
+  ],
+  writing: { prompt: "Write down how many minutes you studied each day for the last 5 days. Calculate the mean, median, mode and range, and explain what they show.", promptFa: "", minWords: 40 }
+},
+{
+  id: "ged-math-06", track: "ged", group: "Math",
+  title: "Math 6: Probability",
+  intro: "Probability measures how likely an event is, from 0 (impossible) to 1 (certain).",
+  vocab: [
+    { w: "probability", fa: "احتمال", ex: "The probability of rain is 30%." },
+    { w: "outcome", fa: "نتیجه‌ی ممکن", ex: "A die has six outcomes." },
+    { w: "event", fa: "رویداد", ex: "Rolling an even number is an event." },
+    { w: "independent", fa: "مستقل", ex: "Two coin flips are independent." },
+    { w: "likely", fa: "محتمل", ex: "It is likely to rain today." }
+  ],
+  reading: `
+BASIC FORMULA
+P(event) = number of favorable outcomes ÷ total number of outcomes
+
+EXAMPLE 1: A bag has 3 red, 5 blue and 2 green marbles (10 total).
+P(blue) = 5/10 = 1/2. P(not red) = 7/10.
+
+EXAMPLE 2: A fair die has 6 sides. P(even) = 3/6 = 1/2. P(5) = 1/6.
+
+INDEPENDENT EVENTS (one doesn't affect the other): multiply.
+Two coins: P(heads and heads) = 1/2 × 1/2 = 1/4.
+
+WITH REPLACEMENT vs. WITHOUT:
+If you put the marble back, the probabilities stay the same. If you don't, the total changes.
+
+PERCENT: probability can also be written as a percent: 1/4 = 25%.`,
+  questions: [
+    { q: "A bag has 3 red, 5 blue and 2 green marbles. P(blue)?", options: ["1/5", "1/2", "3/10", "5/3"], answer: 1 },
+    { q: "Same bag: P(not red)?", options: ["3/10", "7/10", "1/2", "2/5"], answer: 1 },
+    { q: "You roll a fair die. P(even number)?", options: ["1/6", "1/3", "1/2", "2/3"], answer: 2 },
+    { q: "You flip two coins. P(both heads)?", options: ["1/2", "1/3", "1/4", "1"], answer: 2 },
+    { q: "A spinner has 4 equal parts numbered 1–4. P(NOT landing on 1)?", options: ["1/4", "1/2", "3/4", "1"], answer: 2 },
+    { q: "A bag has 4 blue and 4 red marbles. You pick one, put it back, then pick again. P(blue both times)?", options: ["1/2", "1/4", "1/8", "1/16"], answer: 1, explain: "1/2 × 1/2 = 1/4 (with replacement)." }
+  ],
+  writing: { prompt: "Describe a game with dice or cards. Write two probability questions about it and solve them.", promptFa: "", minWords: 40 }
+},
+{
+  id: "ged-math-07", track: "ged", group: "Math",
+  title: "Math 7: Exponents, Square Roots and Scientific Notation",
+  intro: "GED Math uses exponents, roots and scientific notation, especially in science-type problems.",
+  vocab: [
+    { w: "exponent", fa: "توان", ex: "In 2³, the exponent is 3." },
+    { w: "square root", fa: "جذر", ex: "The square root of 49 is 7." },
+    { w: "base", fa: "پایه", ex: "In 5², the base is 5." },
+    { w: "scientific notation", fa: "نماد علمی", ex: "3,000 = 3 × 10³." },
+    { w: "negative", fa: "منفی", ex: "(−2)² is positive." }
+  ],
+  reading: `
+EXPONENTS: aⁿ means a multiplied by itself n times. 2⁵ = 2×2×2×2×2 = 32.
+Rules:
+• aᵐ × aⁿ = aᵐ⁺ⁿ → 3² × 3³ = 3⁵ = 243
+• aᵐ ÷ aⁿ = aᵐ⁻ⁿ → 5⁶ ÷ 5⁴ = 5² = 25
+• a⁰ = 1 → 7⁰ = 1
+• Negative base: (−2)² = 4, (−2)³ = −8
+
+SQUARE ROOTS: √81 = 9 because 9² = 81. √(16) = 4. √50 is between 7 and 8.
+
+SCIENTIFIC NOTATION: a number between 1 and 10 × a power of 10.
+• 4,500 = 4.5 × 10³ (move the decimal 3 places left)
+• 0.00072 = 7.2 × 10⁻⁴ (move 4 places right → negative exponent)
+• 6 × 10² = 600`,
+  questions: [
+    { q: "2⁵ = ?", options: ["10", "25", "32", "64"], answer: 2 },
+    { q: "3² × 3³ = ?", options: ["3⁶", "3⁵ = 243", "9⁵", "15"], answer: 1 },
+    { q: "√81 = ?", options: ["8", "9", "40.5", "18"], answer: 1 },
+    { q: "Write 4,500 in scientific notation.", options: ["45 × 10²", "4.5 × 10³", "4.5 × 10⁴", "0.45 × 10⁴"], answer: 1 },
+    { q: "Write 0.00072 in scientific notation.", options: ["7.2 × 10⁴", "7.2 × 10⁻⁴", "72 × 10⁻⁵", "0.72 × 10⁻³"], answer: 1 },
+    { q: "(−2)³ = ?", options: ["8", "−8", "−6", "6"], answer: 1 }
+  ],
+  writing: { prompt: "Explain in your own words, with one example each, how to multiply powers with the same base and how to write a large number in scientific notation.", promptFa: "", minWords: 40 }
+},
+{
+  id: "ged-math-08", track: "ged", group: "Math",
+  title: "Math 8: Slope and Linear Equations (y = mx + b)",
+  intro: "Graphs and linear equations are a big part of GED Math. y = mx + b: m is the slope, b is the y-intercept.",
+  vocab: [
+    { w: "slope", fa: "شیب", ex: "The slope shows how steep the line is." },
+    { w: "intercept", fa: "عرض از مبدأ (نقطه‌ی برخورد)", ex: "The y-intercept is where the line crosses the y-axis." },
+    { w: "coordinate", fa: "مختصات", ex: "The point (2, 5) has two coordinates." },
+    { w: "graph", fa: "گراف، نمودار", ex: "Draw the line on the graph." },
+    { w: "parallel", fa: "موازی", ex: "Parallel lines have the same slope." }
+  ],
+  reading: `
+SLOPE between two points (x₁, y₁) and (x₂, y₂):
+m = (y₂ − y₁) ÷ (x₂ − x₁) = rise ÷ run
+
+EXAMPLE: (1, 2) and (3, 8) → m = (8 − 2) ÷ (3 − 1) = 6 ÷ 2 = 3.
+
+SLOPE-INTERCEPT FORM: y = mx + b
+• m = slope, b = y-intercept (the value of y when x = 0).
+• y = 2x + 3: slope 2, crosses the y-axis at 3. When x = 4, y = 2(4) + 3 = 11.
+
+REAL-LIFE LINES: A taxi charges $4 to start plus $1.50 per km: y = 1.5x + 4.
+For 10 km: y = 1.5(10) + 4 = $19.
+
+FACTS
+• Positive slope: line goes up. Negative slope: line goes down.
+• Parallel lines have the same slope.
+• Horizontal line: slope 0.`,
+  questions: [
+    { q: "What is the slope between (1, 2) and (3, 8)?", options: ["2", "3", "6", "1/3"], answer: 1 },
+    { q: "For y = 2x + 3, what is y when x = 4?", options: ["9", "10", "11", "14"], answer: 2 },
+    { q: "What is the y-intercept of y = −3x + 7?", options: ["−3", "3", "7", "−7"], answer: 2 },
+    { q: "Which equation has slope 2 and passes through (0, 1)?", options: ["y = x + 2", "y = 2x + 1", "y = 2x − 1", "y = 1x + 2"], answer: 1 },
+    { q: "A taxi costs y = 1.5x + 4 dollars for x km. What is the cost of 10 km?", options: ["$15", "$19", "$40", "$5.50"], answer: 1 },
+    { q: "Which line is parallel to y = 4x − 2?", options: ["y = −4x + 1", "y = 4x + 5", "y = 2x − 2", "y = x/4"], answer: 1 }
+  ],
+  writing: { prompt: "A phone plan costs $5 per month plus $2 per GB. Write the equation (y = mx + b), explain what m and b mean, and find the cost for 6 GB.", promptFa: "", minWords: 40 }
+},
+{
+  id: "ged-math-09", track: "ged", group: "Math",
+  title: "Math 9: Inequalities and Simple Quadratics",
+  intro: "The GED includes inequalities (>, <, ≥, ≤) and basic quadratic equations.",
+  vocab: [
+    { w: "inequality", fa: "نامساوی", ex: "x > 4 is an inequality." },
+    { w: "solution", fa: "جواب، حل", ex: "Find the solution of the equation." },
+    { w: "quadratic", fa: "درجه‌ی دوم", ex: "x² − 9 = 0 is a quadratic equation." },
+    { w: "factor", fa: "تجزیه کردن (به عوامل)", ex: "Factor x² − 5x + 6." },
+    { w: "expand", fa: "باز کردن (ضرب پرانتزها)", ex: "Expand (x + 2)(x + 3)." }
+  ],
+  reading: `
+INEQUALITIES: solve like equations, BUT if you multiply or divide by a NEGATIVE number, flip the sign.
+2x + 3 > 11 → 2x > 8 → x > 4
+−3x ≤ 12 → x ≥ −4 (divided by −3, sign flips)
+
+QUADRATICS
+• x² = 49 → x = 7 or x = −7
+• Factoring: x² − 5x + 6 = 0 → find two numbers that multiply to 6 and add to −5: −2 and −3.
+(x − 2)(x − 3) = 0 → x = 2 or x = 3
+• Expanding (FOIL): (x + 3)(x − 2) = x² − 2x + 3x − 6 = x² + x − 6
+
+WORD PROBLEM: A square has an area of 64 m². Side = √64 = 8 m.
+The GED formula sheet also gives the quadratic formula for harder equations.`,
+  questions: [
+    { q: "Solve: 2x + 3 > 11", options: ["x > 4", "x < 4", "x > 7", "x > 8"], answer: 0 },
+    { q: "Solve: −3x ≤ 12", options: ["x ≤ −4", "x ≥ −4", "x ≥ 4", "x ≤ 4"], answer: 1, explain: "Dividing by −3 flips the sign." },
+    { q: "Solve: x² = 49", options: ["x = 7 only", "x = 7 or x = −7", "x = 24.5", "x = 49"], answer: 1 },
+    { q: "Solve: x² − 5x + 6 = 0", options: ["x = 2 or 3", "x = −2 or −3", "x = 1 or 6", "x = 5 or 6"], answer: 0 },
+    { q: "Expand: (x + 3)(x − 2)", options: ["x² − 6", "x² + x − 6", "x² + 5x − 6", "x² − x + 6"], answer: 1 },
+    { q: "You need at least 70 points to pass. You have 52. Which inequality shows the points (p) you still need?", options: ["p < 18", "p ≥ 18", "p > 70", "p ≤ 18"], answer: 1 }
+  ],
+  writing: { prompt: "Write a real-life situation that uses \"at least\" or \"at most\" (for example, saving money). Write it as an inequality and solve it.", promptFa: "", minWords: 40 }
+},
+{
+  id: "ged-math-10", track: "ged", group: "Math",
+  title: "Math 10: Practice Test (Mixed)",
+  intro: "This practice test mixes topics from Math lessons 1–9. Try to finish in 20 minutes. You may use a calculator.",
+  reading: `
+REMINDERS
+• Percent of a number: change percent to decimal and multiply.
+• Solve equations with inverse operations.
+• Mean = sum ÷ count.
+• Area of rectangle = length × width.
+• Slope = rise ÷ run.
+• Probability = favorable ÷ total.
+• Read each question twice and check units.`,
+  questions: [
+    { q: "What is 20% of 350?", options: ["35", "70", "175", "700"], answer: 1 },
+    { q: "Solve: 5x − 7 = 18", options: ["x = 2.2", "x = 5", "x = 25", "x = 11"], answer: 1 },
+    { q: "What is the mean of 12, 15 and 18?", options: ["14", "15", "16", "45"], answer: 1 },
+    { q: "A rectangle is 9 m by 4 m. What is its area?", options: ["13 m²", "26 m²", "36 m²", "36 m"], answer: 2 },
+    { q: "What is the slope between (2, 3) and (6, 11)?", options: ["2", "4", "8", "1/2"], answer: 0 },
+    { q: "What is the probability of rolling a 5 on a fair die?", options: ["1/5", "1/6", "5/6", "1/2"], answer: 1 },
+    { q: "3⁴ = ?", options: ["12", "27", "64", "81"], answer: 3 },
+    { q: "A shirt costs $45 plus 10% tax. What is the total?", options: ["$45.10", "$49.50", "$50", "$55"], answer: 1 }
+  ],
+  writing: { prompt: "Choose the two questions that were hardest for you. Explain in English how you solved them (or where you made a mistake).", promptFa: "", minWords: 40 }
+}
+);
+
+// ===== Batch 6: GED Science 04–10 and Social Studies 04–10 =====
+window.LESSONS.push(
+{
+  id: "ged-sci-04", track: "ged", group: "Science",
+  title: "Science 4: Matter — Atoms, Elements and States",
+  intro: "Physical science is about 40% of the GED Science test. Start with the basics of matter.",
+  vocab: [
+    { w: "atom", fa: "اتم", ex: "Everything is made of atoms." },
+    { w: "element", fa: "عنصر", ex: "Oxygen is an element." },
+    { w: "compound", fa: "مرکب", ex: "Water is a compound of hydrogen and oxygen." },
+    { w: "physical change", fa: "تغییر فیزیکی", ex: "Melting ice is a physical change." },
+    { w: "chemical change", fa: "تغییر کیمیاوی", ex: "Burning wood is a chemical change." }
+  ],
+  reading: `
+ATOMS: the smallest unit of an element. An atom has a nucleus (protons +, neutrons 0) and electrons (−) around it.
+ELEMENTS: pure substances made of one kind of atom (oxygen O, iron Fe, carbon C). They are listed in the periodic table.
+COMPOUNDS: two or more elements chemically joined: water H₂O, carbon dioxide CO₂, table salt NaCl.
+MIXTURES: substances mixed but not chemically joined (salt water, air, salad); they can be separated physically.
+
+STATES OF MATTER
+• Solid: fixed shape and volume (particles vibrate in place).
+• Liquid: fixed volume, takes the shape of its container.
+• Gas: no fixed shape or volume; particles move fast and spread out.
+Adding heat: solid → liquid (melting) → gas (boiling/evaporation). Removing heat: gas → liquid (condensation) → solid (freezing).
+
+PHYSICAL vs CHEMICAL CHANGE
+Physical: the substance stays the same (melting, cutting, dissolving sugar).
+Chemical: a NEW substance forms (burning, rusting, cooking an egg). Signs: gas bubbles, color change, light/heat, new smell.`,
+  questions: [
+    { q: "Which particle has a negative charge?", options: ["Proton", "Neutron", "Electron", "Nucleus"], answer: 2 },
+    { q: "Water (H₂O) is a:", options: ["element", "compound", "mixture", "single atom"], answer: 1 },
+    { q: "Which is a mixture?", options: ["Oxygen", "Salt water", "Iron", "Carbon dioxide"], answer: 1 },
+    { q: "Which state of matter has a fixed volume but takes the shape of its container?", options: ["Solid", "Liquid", "Gas", "Plasma only"], answer: 1 },
+    { q: "Water vapor forming drops on a cold glass is called:", options: ["melting", "freezing", "condensation", "evaporation"], answer: 2 },
+    { q: "Which is a chemical change?", options: ["Ice melting", "Paper being cut", "Iron rusting", "Sugar dissolving in tea"], answer: 2 }
+  ],
+  writing: { prompt: "Describe three changes you can see in your kitchen. For each, explain if it is a physical or a chemical change and why.", promptFa: "", minWords: 60 }
+},
+{
+  id: "ged-sci-05", track: "ged", group: "Science",
+  title: "Science 5: Chemical Reactions, Acids and Bases",
+  intro: "GED Science asks you to read chemical equations, understand conservation of mass and use the pH scale.",
+  vocab: [
+    { w: "reactant", fa: "ماده‌ی واکنش‌دهنده", ex: "Hydrogen and oxygen are the reactants." },
+    { w: "product", fa: "محصول (واکنش)", ex: "Water is the product." },
+    { w: "conservation of mass", fa: "قانون بقای جرم", ex: "Mass is neither created nor destroyed." },
+    { w: "acid", fa: "اسید (تیزاب)", ex: "Lemon juice is an acid." },
+    { w: "base", fa: "باز (قلیا)", ex: "Soap is a base." }
+  ],
+  reading: `
+CHEMICAL EQUATIONS
+Reactants → Products. Example: 2H₂ + O₂ → 2H₂O (hydrogen + oxygen → water)
+
+CONSERVATION OF MASS: atoms are rearranged, not created or destroyed. The total mass of the reactants equals the total mass of the products.
+If 10 g of reactants react completely, 10 g of products form.
+
+BALANCED EQUATIONS: the same number of each type of atom on both sides.
+2H₂ + O₂ → 2H₂O: left 4 H, 2 O; right 4 H, 2 O ✓.
+
+ENDOTHERMIC vs EXOTHERMIC
+• Exothermic reactions release heat (burning fuel).
+• Endothermic reactions absorb heat (an instant cold pack).
+
+pH SCALE (0–14)
+• Below 7 = acid (lemon juice ≈ 2, vinegar ≈ 3).
+• 7 = neutral (pure water).
+• Above 7 = base (baking soda ≈ 9, soap ≈ 10).
+Acids and bases can neutralize each other.`,
+  questions: [
+    { q: "In 2H₂ + O₂ → 2H₂O, what are the reactants?", options: ["H₂O", "H₂ and O₂", "Only O₂", "2H₂O and O₂"], answer: 1 },
+    { q: "If 25 g of reactants react completely, the products will have a mass of:", options: ["less than 25 g", "exactly 25 g", "more than 25 g", "it cannot be known"], answer: 1 },
+    { q: "Burning wood releases heat. This reaction is:", options: ["endothermic", "exothermic", "neutral", "physical"], answer: 1 },
+    { q: "A liquid has a pH of 3. It is:", options: ["a strong base", "neutral", "an acid", "pure water"], answer: 2 },
+    { q: "Which pH is neutral?", options: ["0", "5", "7", "12"], answer: 2 },
+    { q: "Which substance is most likely a base?", options: ["Vinegar", "Lemon juice", "Soap", "Orange juice"], answer: 2 }
+  ],
+  writing: { prompt: "Explain the law of conservation of mass in your own words and give one example from daily life.", promptFa: "", minWords: 50 }
+},
+{
+  id: "ged-sci-06", track: "ged", group: "Science",
+  title: "Science 6: Forces and Motion",
+  intro: "Newton's laws and simple motion calculations often appear on the GED. Use the formula sheet when needed.",
+  vocab: [
+    { w: "force", fa: "نیرو", ex: "A push or pull is a force." },
+    { w: "speed", fa: "سرعت", ex: "Speed = distance ÷ time." },
+    { w: "acceleration", fa: "شتاب", ex: "The car's acceleration increased." },
+    { w: "friction", fa: "اصطکاک", ex: "Friction slows things down." },
+    { w: "gravity", fa: "جاذبه", ex: "Gravity pulls objects toward Earth." }
+  ],
+  reading: `
+SPEED: speed = distance ÷ time. A runner covers 150 m in 30 s → 5 m/s.
+
+NEWTON'S LAWS
+1st law (inertia): an object stays at rest or keeps moving in a straight line unless a force acts on it. (Passengers move forward when a bus stops suddenly.)
+2nd law: Force = mass × acceleration (F = ma). A 10 kg box with acceleration 3 m/s² needs 30 N.
+3rd law: for every action there is an equal and opposite reaction. (A rocket pushes gas down; the gas pushes the rocket up.)
+
+OTHER FORCES
+• Gravity pulls objects toward Earth.
+• Friction acts against motion between surfaces (it helps cars brake but wastes energy as heat).
+
+WORK AND ENERGY: Work = force × distance. Energy changes form: a ball at the top of a hill has potential energy; when it rolls down, it has kinetic energy.`,
+  questions: [
+    { q: "A runner covers 150 m in 30 seconds. What is her speed?", options: ["3 m/s", "5 m/s", "120 m/s", "4,500 m/s"], answer: 1 },
+    { q: "Using F = ma, what force is needed to accelerate a 10 kg box at 3 m/s²?", options: ["3.3 N", "13 N", "30 N", "300 N"], answer: 2 },
+    { q: "Passengers lean forward when a bus stops suddenly. This shows Newton's:", options: ["1st law (inertia)", "2nd law", "3rd law", "law of gravity only"], answer: 0 },
+    { q: "A rocket moves up because gas is pushed down. This shows Newton's:", options: ["1st law", "2nd law", "3rd law", "law of friction"], answer: 2 },
+    { q: "Which force makes a sliding book stop on a table?", options: ["Gravity", "Friction", "Magnetism", "Acceleration"], answer: 1 },
+    { q: "A ball rolling down a hill changes:", options: ["kinetic energy into potential energy", "potential energy into kinetic energy", "heat into light", "nothing"], answer: 1 }
+  ],
+  writing: { prompt: "Give three examples from daily life of Newton's laws (one example for each law) and explain them.", promptFa: "", minWords: 60 }
+},
+{
+  id: "ged-sci-07", track: "ged", group: "Science",
+  title: "Science 7: Earth and Space",
+  intro: "Earth and space science is about 20% of the GED Science test: Earth's structure, plate tectonics, the water cycle and the solar system.",
+  vocab: [
+    { w: "crust", fa: "پوسته‌ی زمین", ex: "We live on Earth's crust." },
+    { w: "plate tectonics", fa: "حرکت صفحات زمین", ex: "Plate tectonics causes earthquakes." },
+    { w: "earthquake", fa: "زلزله", ex: "Earthquakes often happen near plate boundaries." },
+    { w: "evaporation", fa: "تبخیر", ex: "The sun causes evaporation." },
+    { w: "orbit", fa: "مدار؛ دور زدن", ex: "Earth orbits the Sun." }
+  ],
+  reading: `
+EARTH'S LAYERS: crust (thin outer layer), mantle (hot, slowly moving rock), outer core (liquid), inner core (solid).
+
+PLATE TECTONICS: the crust is broken into large plates that move a few centimeters per year. Where plates meet, we find mountains, volcanoes and earthquakes. The Hindu Kush region, for example, experiences frequent earthquakes because of plate collision in the region.
+
+THE WATER CYCLE
+Evaporation (water becomes vapor) → condensation (vapor forms clouds) → precipitation (rain, snow) → collection (rivers, lakes, groundwater) → repeat.
+
+THE SOLAR SYSTEM
+• The Sun is a star at the center. Eight planets orbit it; Earth is the third from the Sun.
+• Earth rotates on its axis once a day (day and night) and orbits the Sun about once every 365 days (a year).
+• Seasons happen because Earth's axis is tilted.
+• The Moon orbits Earth about every 27 days; its gravity causes ocean tides.`,
+  questions: [
+    { q: "Which layer of Earth do we live on?", options: ["Mantle", "Crust", "Outer core", "Inner core"], answer: 1 },
+    { q: "What causes many earthquakes?", options: ["Wind", "Movement of tectonic plates", "Rain", "The Moon"], answer: 1 },
+    { q: "In the water cycle, clouds form during:", options: ["evaporation", "condensation", "precipitation", "collection"], answer: 1 },
+    { q: "Why do we have day and night?", options: ["Earth orbits the Sun", "Earth rotates on its axis", "The Moon blocks the Sun", "The Sun moves around Earth"], answer: 1 },
+    { q: "What causes the seasons?", options: ["Earth's distance from the Moon", "The tilt of Earth's axis", "Clouds", "Ocean tides"], answer: 1 },
+    { q: "What mainly causes ocean tides?", options: ["Wind", "The Moon's gravity", "Earthquakes", "Rivers"], answer: 1 }
+  ],
+  writing: { prompt: "Explain the water cycle step by step, using an example from your region (snow in the mountains, rivers, wells).", promptFa: "", minWords: 60 }
+},
+{
+  id: "ged-sci-08", track: "ged", group: "Science",
+  title: "Science 8: Genetics and Heredity",
+  intro: "GED Science includes questions about DNA, genes and Punnett squares.",
+  vocab: [
+    { w: "gene", fa: "ژن", ex: "Genes carry information from parents." },
+    { w: "trait", fa: "صفت (ارثی)", ex: "Eye color is a trait." },
+    { w: "dominant", fa: "غالب", ex: "Brown eyes are often dominant." },
+    { w: "recessive", fa: "مغلوب", ex: "A recessive trait can skip a generation." },
+    { w: "heredity", fa: "وراثت", ex: "Heredity explains family resemblance." }
+  ],
+  reading: `
+DNA is the molecule that carries genetic instructions. A GENE is a section of DNA that controls a trait (like eye color). Each person gets one copy of each gene (an allele) from each parent.
+
+DOMINANT allele (capital letter, B) shows its trait even if only one copy is present.
+RECESSIVE allele (small letter, b) shows only if there are two copies (bb).
+• BB = homozygous dominant, Bb = heterozygous (carrier), bb = homozygous recessive.
+
+PUNNETT SQUARE — Bb × Bb:
+      B     b
+B   BB   Bb
+b   Bb   bb
+Results: 1 BB : 2 Bb : 1 bb → 75% show the dominant trait, 25% show the recessive trait.
+
+BB × bb → all Bb (100% show the dominant trait).
+
+MUTATIONS are changes in DNA. Most have no effect; some can be harmful or helpful.`,
+  questions: [
+    { q: "What is a gene?", options: ["A type of cell", "A section of DNA that controls a trait", "A protein in food", "A blood vessel"], answer: 1 },
+    { q: "Which genotype shows a RECESSIVE trait?", options: ["BB", "Bb", "bb", "bB"], answer: 2 },
+    { q: "In a Bb × Bb cross, what percent of offspring are expected to show the recessive trait?", options: ["0%", "25%", "50%", "75%"], answer: 1 },
+    { q: "In a BB × bb cross, what genotype will the offspring have?", options: ["All BB", "All Bb", "All bb", "Half BB, half bb"], answer: 1 },
+    { q: "A person with Bb is called:", options: ["homozygous dominant", "heterozygous (a carrier)", "homozygous recessive", "a mutation"], answer: 1 },
+    { q: "How many copies of each gene does a person receive from each parent?", options: ["None", "One", "Two", "Four"], answer: 1 }
+  ],
+  writing: { prompt: "Draw (in words) a Punnett square for Bb × bb. Write the possible genotypes and the percentage of each.", promptFa: "", minWords: 40 }
+},
+{
+  id: "ged-sci-09", track: "ged", group: "Science",
+  title: "Science 9: Human Health, Nutrition and Disease",
+  intro: "GED Science includes health topics: nutrients, how diseases spread and how the body fights them.",
+  vocab: [
+    { w: "nutrient", fa: "ماده‌ی مغذی", ex: "Proteins are important nutrients." },
+    { w: "bacteria", fa: "باکتری", ex: "Some bacteria cause disease." },
+    { w: "virus", fa: "ویروس", ex: "The flu is caused by a virus." },
+    { w: "vaccine", fa: "واکسین", ex: "Vaccines help prevent disease." },
+    { w: "antibiotic", fa: "انتی‌بیوتیک", ex: "Antibiotics treat bacterial infections." }
+  ],
+  reading: `
+NUTRIENTS
+• Carbohydrates (bread, rice): main source of energy.
+• Proteins (beans, eggs, meat): build and repair tissues.
+• Fats (oil, nuts): store energy; needed in moderate amounts.
+• Vitamins and minerals (fruits, vegetables): help the body work properly (e.g., vitamin C, iron).
+• Water: necessary for almost every body process.
+
+INFECTIOUS DISEASES are caused by pathogens: bacteria, viruses, fungi or parasites. They spread through air, water, food, insects or contact.
+• Antibiotics work against BACTERIA, not viruses. Using antibiotics incorrectly can create antibiotic-resistant bacteria.
+• Vaccines train the immune system to recognize a pathogen before a real infection.
+
+NON-INFECTIOUS DISEASES (not spread person to person): diabetes, heart disease, many cancers. Risk factors include diet, smoking, lack of exercise and genetics.
+
+PREVENTION: wash hands, drink clean water, eat a balanced diet, exercise, sleep, and get vaccinated.`,
+  questions: [
+    { q: "Which nutrient is the body's main source of energy?", options: ["Proteins", "Carbohydrates", "Vitamins", "Minerals"], answer: 1 },
+    { q: "Which nutrient builds and repairs tissues?", options: ["Fats", "Water", "Proteins", "Sugar"], answer: 2 },
+    { q: "Antibiotics are effective against:", options: ["viruses", "bacteria", "all diseases", "vitamins"], answer: 1 },
+    { q: "How do vaccines work?", options: ["They kill all bacteria in the body", "They train the immune system to recognize a pathogen", "They replace food", "They cure diabetes"], answer: 1 },
+    { q: "Which is a non-infectious disease?", options: ["Flu", "Cholera", "Diabetes", "Tuberculosis"], answer: 2 },
+    { q: "Which action best helps prevent waterborne disease?", options: ["Drinking clean, boiled water", "Taking antibiotics every day", "Eating more sugar", "Sleeping less"], answer: 0 }
+  ],
+  writing: { prompt: "Plan a healthy one-day menu for your family. Explain which nutrients each meal provides.", promptFa: "", minWords: 60 }
+},
+{
+  id: "ged-sci-10", track: "ged", group: "Science",
+  title: "Science 10: Practice Test (Reading Data and Experiments)",
+  intro: "This practice test mixes topics from Science lessons 1–9, with a focus on reading data. Try to finish in 20 minutes.",
+  reading: `
+EXPERIMENT
+A student tested how the temperature of water affects how quickly sugar dissolves. She used the same amount of water (200 mL) and the same amount of sugar (10 g) each time, and stirred at the same speed.
+
+Water temperature → Time to dissolve
+10°C → 120 seconds
+30°C → 75 seconds
+50°C → 40 seconds
+70°C → 20 seconds`,
+  questions: [
+    { q: "What is the independent variable?", options: ["Time to dissolve", "Water temperature", "Amount of sugar", "Stirring speed"], answer: 1 },
+    { q: "What is the dependent variable?", options: ["Water temperature", "Time to dissolve", "Amount of water", "Type of cup"], answer: 1 },
+    { q: "What pattern does the data show?", options: ["Hotter water dissolves sugar more slowly", "Hotter water dissolves sugar faster", "Temperature has no effect", "Sugar never dissolves"], answer: 1 },
+    { q: "Predict the time at about 60°C.", options: ["About 10 s", "About 30 s", "About 90 s", "About 150 s"], answer: 1, explain: "Between 40 s (50°C) and 20 s (70°C)." },
+    { q: "Dissolving sugar in water is a:", options: ["chemical change", "physical change", "nuclear reaction", "type of erosion"], answer: 1 },
+    { q: "Why did she use the same amount of water and sugar each time?", options: ["To save money", "To keep other variables constant so the test is fair", "Because the teacher said so", "It does not matter"], answer: 1 },
+    { q: "Which organism is a decomposer?", options: ["Grass", "Fungus", "Rabbit", "Eagle"], answer: 1 },
+    { q: "Using F = ma, a 4 kg object accelerates at 5 m/s². What is the force?", options: ["1.25 N", "9 N", "20 N", "45 N"], answer: 2 }
+  ],
+  writing: { prompt: "Write a conclusion for the sugar experiment (3–5 sentences) using numbers from the data, and suggest one way to improve the experiment.", promptFa: "", minWords: 60 }
+},
+
+// ---------- GED SOCIAL STUDIES 04–10 ----------
+{
+  id: "ged-soc-04", track: "ged", group: "Social",
+  title: "Social Studies 4: The Founding Documents",
+  intro: "The GED expects you to understand the Declaration of Independence and the main ideas of the Constitution.",
+  vocab: [
+    { w: "independence", fa: "استقلال", ex: "The colonies declared independence in 1776." },
+    { w: "colony", fa: "مستعمره", ex: "There were thirteen British colonies." },
+    { w: "federalism", fa: "فدرالیزم (تقسیم قدرت ملی و ایالتی)", ex: "Federalism divides power between national and state governments." },
+    { w: "preamble", fa: "مقدمه (قانون)", ex: "The Preamble begins \"We the People\"." },
+    { w: "ratify", fa: "تصویب کردن", ex: "The states ratified the Constitution." }
+  ],
+  reading: `
+THE DECLARATION OF INDEPENDENCE (July 4, 1776)
+Written mainly by Thomas Jefferson. The thirteen American colonies declared independence from Great Britain. Key idea: all people have unalienable rights, including "life, liberty and the pursuit of happiness", and governments get their power from the consent of the governed. It listed complaints against the British king.
+
+THE ARTICLES OF CONFEDERATION (1781)
+The first national government. It was weak: Congress could not collect taxes or regulate trade well. This led to a new plan.
+
+THE CONSTITUTION (written 1787, in effect 1789)
+• The Preamble begins "We the People" — power comes from the people.
+• Popular sovereignty: the people are the source of government power.
+• Separation of powers and checks and balances (three branches).
+• Federalism: power is shared between the national (federal) government and the states.
+• It can be changed by amendments (27 so far).`,
+  questions: [
+    { q: "When was the Declaration of Independence adopted?", options: ["1776", "1787", "1791", "1865"], answer: 0 },
+    { q: "Who was the main author of the Declaration of Independence?", options: ["George Washington", "Thomas Jefferson", "Abraham Lincoln", "Benjamin Franklin"], answer: 1 },
+    { q: "Why were the Articles of Confederation replaced?", options: ["They made the government too strong", "The national government was too weak", "The king asked for it", "They gave women the vote"], answer: 1 },
+    { q: "\"We the People\" in the Preamble shows the idea of:", options: ["federalism", "popular sovereignty", "monarchy", "colonialism"], answer: 1 },
+    { q: "Federalism means:", options: ["One person has all power", "Power is shared between national and state governments", "There are no laws", "Only states have power"], answer: 1 },
+    { q: "How can the Constitution be changed?", options: ["By the President alone", "Through amendments", "It can never be changed", "By the Supreme Court only"], answer: 1 }
+  ],
+  writing: { prompt: "Explain in your own words what \"governments get their power from the consent of the governed\" means, and why this idea is important.", promptFa: "", minWords: 60 }
+},
+{
+  id: "ged-soc-05", track: "ged", group: "Social",
+  title: "Social Studies 5: The Civil War and Reconstruction",
+  intro: "The Civil War is one of the most tested periods of US history on the GED.",
+  vocab: [
+    { w: "slavery", fa: "برده‌داری", ex: "Slavery was the central issue of the war." },
+    { w: "union", fa: "اتحادیه (ایالت‌های شمال)", ex: "The Union fought to keep the country together." },
+    { w: "abolish", fa: "لغو کردن", ex: "The 13th Amendment abolished slavery." },
+    { w: "emancipation", fa: "آزادسازی", ex: "The Emancipation Proclamation was issued in 1863." },
+    { w: "reconstruction", fa: "بازسازی", ex: "Reconstruction followed the war." }
+  ],
+  reading: `
+CAUSES: The North and South disagreed deeply, especially about slavery and its expansion into new western territories, as well as states' rights and economic differences (the North was more industrial; the South's economy depended on plantations worked by enslaved people).
+
+THE WAR (1861–1865)
+• After Abraham Lincoln was elected President in 1860, several Southern states seceded (left the Union) and formed the Confederacy.
+• The war began in 1861 at Fort Sumter.
+• In 1863, Lincoln issued the Emancipation Proclamation, declaring enslaved people in Confederate states free.
+• The Union won in 1865. Lincoln was assassinated the same year.
+
+RECONSTRUCTION (1865–1877)
+• 13th Amendment (1865): abolished slavery.
+• 14th Amendment (1868): citizenship for all people born in the US and "equal protection of the laws".
+• 15th Amendment (1870): voting rights could not be denied because of race.
+After Reconstruction ended, many Southern states passed "Jim Crow" laws that enforced segregation and limited Black citizens' rights for decades.`,
+  questions: [
+    { q: "What was the central issue that divided the North and South?", options: ["Taxes on tea", "Slavery and its expansion", "Railroads only", "Religion"], answer: 1 },
+    { q: "When did the Civil War take place?", options: ["1776–1783", "1812–1815", "1861–1865", "1914–1918"], answer: 2 },
+    { q: "What did the Emancipation Proclamation (1863) do?", options: ["Ended the war", "Declared enslaved people in Confederate states free", "Gave women the vote", "Created the Constitution"], answer: 1 },
+    { q: "Which amendment abolished slavery?", options: ["1st", "13th", "15th", "19th"], answer: 1 },
+    { q: "The 14th Amendment guarantees:", options: ["freedom of religion", "citizenship and equal protection of the laws", "the right to bear arms", "voting at 18"], answer: 1 },
+    { q: "What were Jim Crow laws?", options: ["Laws that protected equal rights", "Laws that enforced segregation", "Laws about farming", "Laws that ended the war"], answer: 1 }
+  ],
+  writing: { prompt: "Explain how the 13th, 14th and 15th Amendments changed the United States after the Civil War.", promptFa: "", minWords: 70 }
+},
+{
+  id: "ged-soc-06", track: "ged", group: "Social",
+  title: "Social Studies 6: The Civil Rights Movement",
+  intro: "The struggle for equal rights in the 1950s and 1960s is a common GED topic, often with primary-source quotes.",
+  vocab: [
+    { w: "segregation", fa: "جداسازی نژادی", ex: "Segregation separated people by race." },
+    { w: "boycott", fa: "تحریم (خودداری از خرید یا استفاده)", ex: "The bus boycott lasted over a year." },
+    { w: "nonviolent", fa: "بدون خشونت", ex: "They used nonviolent protest." },
+    { w: "discrimination", fa: "تبعیض", ex: "The law banned discrimination in jobs." },
+    { w: "landmark", fa: "مهم و تاریخی", ex: "It was a landmark court decision." }
+  ],
+  reading: `
+KEY EVENTS
+• Brown v. Board of Education (1954): the Supreme Court ruled that racial segregation in public schools was unconstitutional, overturning "separate but equal".
+• Montgomery Bus Boycott (1955–1956): after Rosa Parks was arrested for refusing to give up her bus seat, Black residents boycotted the buses for over a year. Dr. Martin Luther King Jr. became a national leader.
+• March on Washington (1963): Dr. King gave his "I Have a Dream" speech, calling for equality and an end to racism.
+• Civil Rights Act of 1964: banned discrimination based on race, color, religion, sex or national origin in public places and employment.
+• Voting Rights Act of 1965: removed barriers such as literacy tests that had been used to stop Black citizens from voting.
+
+METHODS: The movement largely used nonviolent methods: boycotts, sit-ins, marches and court cases.`,
+  questions: [
+    { q: "What did Brown v. Board of Education (1954) decide?", options: ["Schools must be segregated", "Segregation in public schools is unconstitutional", "Women can vote", "Buses must be free"], answer: 1 },
+    { q: "What event started the Montgomery Bus Boycott?", options: ["The March on Washington", "Rosa Parks' arrest for refusing to give up her seat", "The Civil War", "A Supreme Court case"], answer: 1 },
+    { q: "Who gave the \"I Have a Dream\" speech?", options: ["Abraham Lincoln", "Rosa Parks", "Dr. Martin Luther King Jr.", "Thomas Jefferson"], answer: 2 },
+    { q: "What did the Civil Rights Act of 1964 do?", options: ["Ended slavery", "Banned discrimination in public places and employment", "Created the Supreme Court", "Lowered the voting age"], answer: 1 },
+    { q: "The Voting Rights Act of 1965 removed barriers such as:", options: ["literacy tests", "taxes on food", "school uniforms", "speed limits"], answer: 0 },
+    { q: "Which method was mainly used by the movement?", options: ["Armed rebellion", "Nonviolent protest", "Leaving the country", "Secret societies"], answer: 1 }
+  ],
+  writing: { prompt: "Why do you think nonviolent protest was effective in the Civil Rights Movement? Give two reasons and one example.", promptFa: "", minWords: 70 }
+},
+{
+  id: "ged-soc-07", track: "ged", group: "Social",
+  title: "Social Studies 7: Economics — GDP, Inflation and Taxes",
+  intro: "Economics questions on the GED often include simple calculations and graph reading.",
+  vocab: [
+    { w: "inflation", fa: "تورم", ex: "Inflation makes prices rise." },
+    { w: "GDP", fa: "تولید ناخالص داخلی", ex: "GDP measures a country's economy." },
+    { w: "unemployment", fa: "بیکاری", ex: "Unemployment rose last year." },
+    { w: "tax", fa: "مالیه، مالیات", ex: "Income tax is paid on earnings." },
+    { w: "interest rate", fa: "نرخ سود (بهره)", ex: "Banks changed the interest rate." }
+  ],
+  reading: `
+KEY TERMS
+• GDP (Gross Domestic Product): the total value of goods and services produced in a country in a year.
+• Inflation: a general rise in prices; money buys less. Inflation rate = (new price − old price) ÷ old price × 100.
+  Example: a basket of goods costs $100 last year and $105 this year → 5% inflation.
+• Unemployment rate: the percent of people who want a job but cannot find one.
+• Recession: a period when the economy shrinks (GDP falls) and unemployment often rises.
+
+GOVERNMENT AND MONEY
+• Fiscal policy: government decisions about taxes and spending.
+• Monetary policy: the central bank (in the US, the Federal Reserve) controls the money supply and interest rates. Raising interest rates usually slows inflation; lowering them encourages borrowing and spending.
+
+TYPES OF TAXES: income tax (on earnings), sales tax (on purchases), property tax (on land and buildings).
+A progressive tax takes a higher percent from higher incomes.`,
+  questions: [
+    { q: "What does GDP measure?", options: ["Population", "Total value of goods and services produced in a year", "Number of banks", "Government debt only"], answer: 1 },
+    { q: "Prices rise from $100 to $105 in one year. What is the inflation rate?", options: ["0.5%", "5%", "10%", "105%"], answer: 1 },
+    { q: "A recession is usually a period when:", options: ["GDP grows fast", "the economy shrinks and unemployment rises", "taxes disappear", "prices fall to zero"], answer: 1 },
+    { q: "To slow inflation, a central bank usually:", options: ["lowers interest rates", "raises interest rates", "prints more money", "closes all banks"], answer: 1 },
+    { q: "A tax paid when you buy something in a shop is a:", options: ["property tax", "income tax", "sales tax", "progressive tax"], answer: 2 },
+    { q: "A progressive tax:", options: ["takes the same amount from everyone", "takes a higher percent from higher incomes", "is only on property", "is paid by companies only"], answer: 1 }
+  ],
+  writing: { prompt: "Have prices changed in your area in the last year (bread, rice, fuel)? Choose one item and calculate the percent change. Explain how it affects families.", promptFa: "", minWords: 60 }
+},
+{
+  id: "ged-soc-08", track: "ged", group: "Social",
+  title: "Social Studies 8: Geography and Maps",
+  intro: "GED Social Studies includes map reading: latitude, longitude, map keys, climate and population.",
+  vocab: [
+    { w: "latitude", fa: "عرض جغرافیایی", ex: "The equator is 0° latitude." },
+    { w: "longitude", fa: "طول جغرافیایی", ex: "Longitude lines run north to south." },
+    { w: "equator", fa: "خط استوا", ex: "It is hot near the equator." },
+    { w: "population density", fa: "تراکم نفوس", ex: "Cities have high population density." },
+    { w: "legend (map key)", fa: "راهنمای نقشه", ex: "Check the legend to understand symbols." }
+  ],
+  reading: `
+LATITUDE AND LONGITUDE
+• Latitude lines run east–west and measure distance north or south of the equator (0°). The poles are 90°N and 90°S.
+• Longitude lines run north–south and measure distance east or west of the Prime Meridian (0°), which passes through Greenwich, England.
+• A location is written (latitude, longitude). Kabul is approximately 34.5°N, 69.2°E.
+
+MAP TOOLS: title, legend/key (explains symbols), scale (distance), compass rose (directions).
+
+CLIMATE: In general, places closer to the equator are warmer. Altitude (height) also matters: higher places are colder — which is why mountain areas of Afghanistan can be very cold even in spring.
+
+POPULATION DENSITY = population ÷ area.
+Example: 1,000,000 people in 500 km² → 2,000 people per km².
+
+HUMAN GEOGRAPHY: people often settle near rivers, fertile land and trade routes.`,
+  questions: [
+    { q: "What line is at 0° latitude?", options: ["Prime Meridian", "Equator", "North Pole", "Tropic of Cancer"], answer: 1 },
+    { q: "Longitude lines measure distance:", options: ["north or south of the equator", "east or west of the Prime Meridian", "above sea level", "between cities"], answer: 1 },
+    { q: "What part of a map explains the symbols?", options: ["Title", "Legend (key)", "Compass rose", "Scale"], answer: 1 },
+    { q: "Why can high mountain areas be cold even near the equator?", options: ["Because of longitude", "Because higher altitude is colder", "Because of the legend", "Because of population"], answer: 1 },
+    { q: "A city has 300,000 people in 150 km². What is its population density?", options: ["200 per km²", "2,000 per km²", "450,000 per km²", "20 per km²"], answer: 1 },
+    { q: "Why have many cities grown near rivers?", options: ["Rivers provide water, fertile land and transport", "Rivers are cold", "Rivers stop earthquakes", "There is no reason"], answer: 0 }
+  ],
+  writing: { prompt: "Describe the geography of your province or city: landforms, climate, rivers, and how they affect where people live and work.", promptFa: "", minWords: 70 }
+},
+{
+  id: "ged-soc-09", track: "ged", group: "Social",
+  title: "Social Studies 9: The Industrial Revolution and the World Wars",
+  intro: "The GED includes some world history, especially events that shaped the modern world.",
+  vocab: [
+    { w: "industrial", fa: "صنعتی", ex: "Factories grew during the industrial era." },
+    { w: "alliance", fa: "اتحاد", ex: "Countries formed military alliances." },
+    { w: "dictator", fa: "دیکتاتور", ex: "A dictator has total power." },
+    { w: "treaty", fa: "معاهده، پیمان", ex: "The war ended with a treaty." },
+    { w: "Cold War", fa: "جنگ سرد", ex: "The Cold War lasted for decades." }
+  ],
+  reading: `
+THE INDUSTRIAL REVOLUTION (beginning in Britain in the late 1700s)
+Machines, steam power and factories replaced much hand production. People moved from farms to cities to work. Results: more goods and economic growth, but also crowded cities, child labor and dangerous working conditions, which later led to labor laws and unions.
+
+WORLD WAR I (1914–1918)
+Causes included militarism, alliances, imperialism and nationalism; the assassination of Archduke Franz Ferdinand in 1914 triggered the war. It ended with the Treaty of Versailles (1919), which placed heavy penalties on Germany.
+
+WORLD WAR II (1939–1945)
+Began when Germany, led by Adolf Hitler, invaded Poland in 1939. The US entered after Japan attacked Pearl Harbor in December 1941. The Holocaust: the Nazi regime murdered about six million Jews and millions of others. The war ended in 1945.
+
+AFTER 1945
+• The United Nations was founded in 1945 to promote peace and cooperation.
+• The Cold War (about 1947–1991): tension between the US and the Soviet Union, without direct full-scale war between them; it ended with the collapse of the Soviet Union in 1991.`,
+  questions: [
+    { q: "Where did the Industrial Revolution begin?", options: ["China", "Britain", "Afghanistan", "Brazil"], answer: 1 },
+    { q: "Which was a negative effect of the Industrial Revolution?", options: ["More goods", "Dangerous working conditions and child labor", "Faster transport", "Economic growth"], answer: 1 },
+    { q: "What event triggered World War I?", options: ["The attack on Pearl Harbor", "The assassination of Archduke Franz Ferdinand", "The invasion of Poland", "The fall of the Soviet Union"], answer: 1 },
+    { q: "When did the United States enter World War II?", options: ["1914", "1939", "After the Pearl Harbor attack in 1941", "1945"], answer: 2 },
+    { q: "Why was the United Nations founded in 1945?", options: ["To start new wars", "To promote peace and cooperation", "To build factories", "To replace the US Constitution"], answer: 1 },
+    { q: "The Cold War was mainly a conflict between:", options: ["Britain and France", "the US and the Soviet Union", "Japan and China", "Germany and Italy"], answer: 1 }
+  ],
+  writing: { prompt: "Choose one event from this lesson and explain its causes and its effects on the world.", promptFa: "", minWords: 70 }
+},
+{
+  id: "ged-soc-10", track: "ged", group: "Social",
+  title: "Social Studies 10: Practice Test (Mixed)",
+  intro: "This practice test mixes topics from Social Studies lessons 1–9. Try to finish in 20 minutes.",
+  reading: `
+PRIMARY SOURCE (adapted from the Declaration of Independence, 1776):
+"We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty and the pursuit of Happiness. That to secure these rights, Governments are instituted among Men, deriving their just powers from the consent of the governed."
+
+DATA: Unemployment rate in a country
+2020: 8%
+2021: 6%
+2022: 5%
+2023: 4%`,
+  questions: [
+    { q: "According to the quote, where do governments get their \"just powers\"?", options: ["From the king", "From the consent of the governed", "From the army", "From other countries"], answer: 1 },
+    { q: "\"Unalienable rights\" means rights that:", options: ["can be sold", "cannot be taken away", "belong only to leaders", "change every year"], answer: 1 },
+    { q: "What trend does the unemployment data show?", options: ["Rising unemployment", "Falling unemployment", "No change", "Unemployment doubled"], answer: 1 },
+    { q: "By how many percentage points did unemployment fall from 2020 to 2023?", options: ["2", "4", "8", "12"], answer: 1 },
+    { q: "Which branch of the US government makes laws?", options: ["Executive", "Judicial", "Legislative", "Military"], answer: 2 },
+    { q: "Which amendment gave women the right to vote?", options: ["13th", "15th", "19th", "26th"], answer: 2 },
+    { q: "If the price of bread rises and supply falls, this is mainly an example of:", options: ["supply and demand", "federalism", "checks and balances", "latitude"], answer: 0 },
+    { q: "Which event happened FIRST?", options: ["Civil Rights Act", "Civil War", "World War II", "Declaration of Independence"], answer: 3 }
+  ],
+  writing: { prompt: "Explain what \"consent of the governed\" means using the quote, and give one modern example of how citizens show consent (for example, voting).", promptFa: "", minWords: 70 }
+}
+);
